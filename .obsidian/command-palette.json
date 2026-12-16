@@ -1,0 +1,9 @@
+{
+  "pinned": [
+    "editor:toggle-bold",
+    "editor:toggle-strikethrough",
+    "editor:toggle-italics",
+    "editor:toggle-comments",
+    "editor:toggle-highlight"
+  ]
+}

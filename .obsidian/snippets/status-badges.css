@@ -1,0 +1,110 @@
+/* Badges colorés pour la propriété `status` (Properties + Dataview) */
+
+.status-badge,
+.metadata-property[data-property-key="status"] .metadata-property-value input.metadata-input-text {
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.4;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+/* --- Couleurs par statut --- */
+
+/* inbox : orange */
+.status-badge.status-inbox,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="inbox"]) {
+  background-color: rgba(234, 88, 12, 0.14);
+  color: #ea580c;
+  border-color: rgba(234, 88, 12, 0.35);
+}
+
+/* en-cours : bleu */
+.status-badge.status-en-cours,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="en-cours"]) {
+  background-color: rgba(37, 99, 235, 0.14);
+  color: #3b82f6;
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+/* revise : vert */
+.status-badge.status-revise,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="revise"]) {
+  background-color: rgba(22, 163, 74, 0.14);
+  color: #22c55e;
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+/* archive : gris */
+.status-badge.status-archive,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="archive"]) {
+  background-color: rgba(100, 116, 139, 0.16);
+  color: #94a3b8;
+  border-color: rgba(100, 116, 139, 0.35);
+}
+
+/* Mise en forme dans la barre Properties d'Obsidian */
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="inbox"]),
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="en-cours"]),
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="revise"]),
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="archive"]) {
+  border-radius: 999px;
+  border-width: 1px;
+  border-style: solid;
+  padding: 1px 10px;
+  width: fit-content;
+  flex: 0 0 auto;
+}
+
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="inbox"]) input {
+  color: #ea580c;
+}
+
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="en-cours"]) input {
+  color: #3b82f6;
+}
+
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="revise"]) input {
+  color: #22c55e;
+}
+
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="archive"]) input {
+  color: #94a3b8;
+}
+
+/* Support multi-select pills si `status` est typé en liste */
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="inbox"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="inbox"] {
+  background-color: rgba(234, 88, 12, 0.14);
+  color: #ea580c;
+  border: 1px solid rgba(234, 88, 12, 0.35);
+}
+
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="en-cours"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="en-cours"] {
+  background-color: rgba(37, 99, 235, 0.14);
+  color: #3b82f6;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+}
+
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="revise"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="revise"] {
+  background-color: rgba(22, 163, 74, 0.14);
+  color: #22c55e;
+  border: 1px solid rgba(22, 163, 74, 0.35);
+}
+
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="archive"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="archive"] {
+  background-color: rgba(100, 116, 139, 0.16);
+  color: #94a3b8;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+}

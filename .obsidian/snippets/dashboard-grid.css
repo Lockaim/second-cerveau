@@ -1,0 +1,62 @@
+/* Grille responsive multi-colonnes pour DASHBOARD.md (`cssclasses: [dashboard]`) */
+
+.markdown-preview-view.dashboard .markdown-preview-sizer {
+  max-width: 1400px !important;
+  width: 100% !important;
+  margin: 0 auto;
+}
+
+.markdown-preview-view.dashboard .markdown-preview-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* Les titres, blocs de stats, séparateurs et connexions restent pleine largeur */
+.markdown-preview-view.dashboard .markdown-preview-section > div {
+  grid-column: 1 / -1;
+}
+
+/* Chaque carte callout (Inbox, Échéances, Notes actives, Tâches) occupe une cellule de la grille */
+.markdown-preview-view.dashboard .markdown-preview-section > div:has(> .callout) {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.markdown-preview-view.dashboard .markdown-preview-section > div:has(> .callout) > .callout {
+  flex: 1 1 auto;
+  margin: 0;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  padding: 0.9rem 1.15rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.markdown-preview-view.dashboard .callout .dataview.table-view-table {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Bloc STATS généré par build_dashboard.py */
+.markdown-preview-view.dashboard .markdown-preview-section > div:has(> table) {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+}
+
+.markdown-preview-view.dashboard .markdown-preview-section > div:has(> table) > table {
+  width: 100%;
+  margin: 0;
+}
+
+@media (min-width: 1000px) {
+  .markdown-preview-view.dashboard .markdown-preview-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}

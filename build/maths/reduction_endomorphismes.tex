@@ -1,0 +1,190 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.7cm,bottom=1.7cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% --- Couleurs sobres pour fiches d'impression ---
+\definecolor{PrimaryAccent}{HTML}{1B365D}
+\definecolor{MutedText}{HTML}{4A5568}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{CalloutBg}{HTML}{F8FAFC}
+\definecolor{WarnAccent}{HTML}{9B2C2C}
+
+% --- Typographie anti-Overfull hbox ---
+\emergencystretch=1.5em
+\allowdisplaybreaks
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.38em}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.18em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.18em,topsep=0.2em}
+
+% --- En-têtes et pieds de page ---
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textbf{maths}}
+\fancyhead[R]{\small\color{MutedText}Fiche de révision STEM}
+\fancyfoot[L]{\small\color{MutedText}Second Cerveau — Fiche STEM}
+\fancyfoot[R]{\small\color{MutedText}MàJ : 2026-11-24 \quad|\quad Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Styles de sections ---
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1.0em \@plus -0.2em \@minus -0.1em}%
+  {0.35em \@plus 0.1em}%
+  {\large\bfseries\color{PrimaryAccent}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-0.7em \@plus -0.15em \@minus -0.1em}%
+  {0.25em \@plus 0.08em}%
+  {\normalsize\bfseries\color{PrimaryAccent}}}
+\makeatother
+
+% --- Environnements de fiche ---
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}{Proposition}
+\newtheorem{exemple}{Exemple}
+
+\newenvironment{callout}[1]{%
+  \par\medskip
+  \noindent\color{PrimaryAccent}\textbf{#1}\par\vspace{0.15em}
+  \begin{quote}\small
+}{%
+  \end{quote}\par\medskip
+}
+
+\newenvironment{calloutwarn}[1]{%
+  \par\medskip
+  \noindent\color{WarnAccent}\textbf{#1}\par\vspace{0.15em}
+  \begin{quote}\small
+}{%
+  \end{quote}\par\medskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{PrimaryAccent} Réduction des endomorphismes : diagonalisation et trigonalisation}\\[0.35em]
+  {\small\color{MutedText} Catégorie : \texttt{maths} \quad$\cdot$\quad Mise à jour : \texttt{2026-11-24} \quad$\cdot$\quad Tags : \texttt{maths, algebre-lineaire, reduction, fiche-latex}}
+\end{center}
+\noindent\textcolor{RuleGray}{\rule{\linewidth}{0.8pt}}
+\vspace{0.25em}
+
+
+
+\begin{callout}{Objectifs de la fiche}
+\begin{itemize}
+\item Maîtriser les critères nécessaires et suffisants de diagonalisabilité et de trigonalisabilité en dimension finie.
+\item Savoir relier polynôme caractéristique, polynôme minimal, sous-espaces propres et invariants spectraux.
+\item Éviter les confusions classiques entre $\mathbb{R}$ et $\mathbb{C}$ et entre multiplicité algébrique et géométrique.
+\end{itemize}
+\end{callout}
+
+\par\noindent\textcolor{RuleGray}{\rule{\linewidth}{0.4pt}}\par
+
+\section*{1. Définitions formelles}
+
+Soient $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, $E$ un $\mathbb{K}$-espace vectoriel de \textbf{dimension finie} $n \ge 1$, et $u \in \mathcal{L}(E)$.
+
+\subsection*{Définition 1 --- Valeur propre, vecteur propre, sous-espace propre}
+
+Un scalaire $\lambda \in \mathbb{K}$ est \textbf{valeur propre} de $u$ s'il existe $x \in E \setminus \{0_E\}$ tel que $u(x) = \lambda x$. L'ensemble $E_\lambda(u) = \ker(u - \lambda \operatorname{id}_E)$ est alors un sous-espace vectoriel non nul appelé \textbf{sous-espace propre} associé à $\lambda$.
+
+\begin{itemize}
+\item Le \textbf{spectre} de $u$ est $\operatorname{Sp}_{\mathbb{K}}(u) = \{\lambda \in \mathbb{K} \mid \ker(u - \lambda \operatorname{id}_E) \neq \{0_E\}\}$.
+\item \textbf{Polynôme caractéristique} (en base quelconque avec matrice $A = \operatorname{Mat}_{\mathcal{B}}(u)$) :
+\end{itemize}
+
+\[
+\chi_u(X) = \det(X I_n - A) = X^n - \operatorname{tr}(A)\,X^{n-1} + \dots + (-1)^n \det(A)
+\]
+
+\par\noindent\textcolor{RuleGray}{\rule{\linewidth}{0.4pt}}\par
+
+\section*{2. Théorèmes et hypothèses exactes}
+
+\subsection*{Théorème 1 --- Caractérisation de la diagonalisabilité}
+
+\textbf{Hypothèses} : $E$ est un $\mathbb{K}$-ev de dimension finie $n \ge 1$ et $u \in \mathcal{L}(E)$.
+
+\textbf{Équivalences} : les propositions suivantes sont équivalentes :
+\begin{enumerate}
+\item $u$ est diagonalisable (il existe une base de $E$ formée de vecteurs propres de $u$).
+\item $E = \bigoplus_{\lambda \in \operatorname{Sp}_{\mathbb{K}}(u)} E_\lambda(u)$, soit $\sum_{\lambda \in \operatorname{Sp}_{\mathbb{K}}(u)} \dim E_\lambda(u) = n$.
+\item $\chi_u$ est \textbf{scindé sur $\mathbb{K}$} et pour tout $\lambda \in \operatorname{Sp}_{\mathbb{K}}(u)$, $\dim E_\lambda(u) = m_\lambda(\chi_u)$.
+\item Il existe un polynôme $P \in \mathbb{K}[X]$ \textbf{scindé à racines simples} tel que $P(u) = 0$.
+\end{enumerate}
+
+\subsection*{Théorème 2 --- Condition suffisante (non nécessaire) de diagonalisabilité}
+
+\textbf{Hypothèse} : $\chi_u$ possède $n$ racines distinctes dans $\mathbb{K}$ (polynôme scindé à racines simples).
+
+\textbf{Conclusion} : $u$ est diagonalisable et $\dim E_\lambda(u) = 1$ pour toute valeur propre $\lambda$.
+
+\begin{callout}{Réciproque fausse !}
+La matrice identité $I_n$ ($n \ge 2$) est diagonalisable bien que $\chi_{I_n}(X) = (X - 1)^n$ admette une racine multiple d'ordre $n$.
+\end{callout}
+
+\subsection*{Théorème 3 --- Trigonalisation et Théorème spectral}
+
+\begin{itemize}
+\item \textbf{Trigonalisation} : Sous l'hypothèse que $E$ est de dimension finie, $u$ est trigonalisable sur $\mathbb{K}$ \textbf{si et seulement si} $\chi_u$ est scindé sur $\mathbb{K}$ (donc \textbf{toujours} vrai sur $\mathbb{C}$).
+\item \textbf{Théorème spectral (réel)} : Si $E$ est un espace \textbf{euclidien} et $u \in \mathcal{S}(E)$ est un endomorphisme \textbf{symétrique} ($\forall x,y \in E,\ \langle u(x), y \rangle = \langle x, u(y) \rangle$), alors $u$ est diagonalisable dans une \textbf{base orthonormée} de $E$ et ses sous-espaces propres sont deux à deux orthogonaux.
+\end{itemize}
+
+\par\noindent\textcolor{RuleGray}{\rule{\linewidth}{0.4pt}}\par
+
+\section*{3. Formulaires et invariants}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}p{0.4\linewidth} >{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+\textbf{Objet / Invariant} & \textbf{Formule (si $\chi_u$ scindé de racines $\lambda_1, \dots, \lambda_n$ avec multiplicité)} & \textbf{Remarque} \\
+\midrule
+Trace & $\operatorname{tr}(A) = \sum_{i=1}^n a_{ii} = \sum_{k=1}^n \lambda_k$ & Invariant par similitude \\
+Déterminant & $\det(A) = \prod_{k=1}^n \lambda_k$ & $0 \in \operatorname{Sp}(u) \Leftrightarrow u$ non inversible \\
+Encadrement dimension & $1 \le \dim E_\lambda(u) \le m_\lambda(\chi_u)$ & Valable pour toute $\lambda \in \operatorname{Sp}(u)$ \\
+Puissances ($A = P D P^{-1}$) & $A^k = P D^k P^{-1}$ pour tout $k \in \mathbb{N}$ & Étendu à $k \in \mathbb{Z}$ si $0 \notin \operatorname{Sp}(A)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\noindent\textcolor{RuleGray}{\rule{\linewidth}{0.4pt}}\par
+
+\section*{4. Méthode de résolution en 4 étapes}
+
+\begin{enumerate}
+\item \textbf{Calculer $\chi_A(X)$ sous forme factorisée} : utiliser opérations sur lignes/colonnes pour éviter de développer un déterminant brut de degré $\ge 3$.
+\item \textbf{Vérifier si $\chi_A$ est scindé dans $\mathbb{K}$} : sur $\mathbb{R}$, une racine complexe non réelle bloque immédiatement la diagonalisation et la trigonalisation réelles.
+\item \textbf{Calculer $\dim E_\lambda = n - \operatorname{rg}(A - \lambda I_n)$} pour chaque valeur propre multiple ; si $\dim E_\lambda < m_\lambda$ pour au moins une valeur propre, $A$ n'est pas diagonalisable.
+\item \textbf{Construire $P$ et vérifier} : concaténer des bases des $E_\lambda$ dans les colonnes de $P$, vérifier $\det(P) \neq 0$ et contrôler $A P = P D$.
+\end{enumerate}
+
+\par\noindent\textcolor{RuleGray}{\rule{\linewidth}{0.4pt}}\par
+
+\section*{5. Pièges d'examen}
+
+\begin{calloutwarn}{Erreurs classiques à éviter}
+\begin{itemize}
+\item Oublier que $0_E$ n'est \textbf{jamais} un vecteur propre (même si $0$ peut être valeur propre).
+\item Écrire $P D P^{-1}$ sans vérifier que le corps de base est $\mathbb{R}$ (ex. rotation plane d'angle $\theta \notin \pi\mathbb{Z}$ : diagonalisable sur $\mathbb{C}$, pas sur $\mathbb{R}$).
+\item Confondre matrices semblables ($B = P^{-1} A P$) et matrices équivalentes ($B = Q^{-1} A P$) : deux matrices équivalentes n'ont pas forcément le même spectre.
+\item Contre-exemple nilpotent : $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ a $\chi_N(X) = X^2$ scindé, mais $\dim E_0(N) = 1 < 2$, donc $N$ n'est pas diagonalisable.
+\end{itemize}
+\end{calloutwarn}
+
+\end{document}

@@ -1,0 +1,63 @@
+/* Callouts métier (STEM & éloquence), tableaux pleine largeur et règles d'impression */
+
+.callout[data-callout="theorem"] {
+  --callout-color: 27, 54, 93;
+  --callout-icon: lucide-sigma;
+}
+
+.callout[data-callout="definition"] {
+  --callout-color: 15, 118, 110;
+  --callout-icon: lucide-book-open;
+}
+
+.callout[data-callout="algo"] {
+  --callout-color: 79, 70, 229;
+  --callout-icon: lucide-cpu;
+}
+
+.callout[data-callout="piege"] {
+  --callout-color: 155, 44, 44;
+  --callout-icon: lucide-alert-triangle;
+}
+
+.callout[data-callout="argument"] {
+  --callout-color: 147, 51, 234;
+  --callout-icon: lucide-message-square-quote;
+}
+
+/* Tableaux comparatifs pleine largeur en mode lecture */
+.markdown-preview-view table,
+.markdown-rendered table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Règles d'impression propres (fiches sans bruit d'interface ni blocs de révision/liens) */
+@media print {
+  .workspace-ribbon,
+  .view-header,
+  .status-bar,
+  .titlebar,
+  .workspace-tab-header-container,
+  .metadata-container,
+  .embedded-backlinks {
+    display: none !important;
+  }
+
+  /* Masquer les blocs #flashcards et Révision active */
+  .markdown-preview-view div:has(> a.tag[href="#flashcards"]),
+  .markdown-preview-view p:has(> a.tag[href="#flashcards"]),
+  .markdown-preview-view div:has(> h2#Révision_active),
+  .markdown-preview-view div:has(> h2#Révision_active) ~ div,
+  .markdown-preview-view .callout[data-callout="question"] {
+    display: none !important;
+  }
+
+  /* Masquer les sections Notes connexes et Connexions */
+  .markdown-preview-view div:has(> h2#Notes_connexes),
+  .markdown-preview-view div:has(> h2#Notes_connexes) + div,
+  .markdown-preview-view div:has(> h2#Connexions),
+  .markdown-preview-view div:has(> h2#Connexions) + div {
+    display: none !important;
+  }
+}

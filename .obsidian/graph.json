@@ -1,0 +1,44 @@
+{
+  "collapse-filter": false,
+  "search": "-path:99_SYSTEM -file:README -file:DASHBOARD",
+  "showTags": false,
+  "showAttachments": true,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:01_SCOLAIRE",
+      "color": {
+        "a": 1,
+        "rgb": 3899891
+      }
+    },
+    {
+      "query": "path:02_ASSOCIATIF",
+      "color": {
+        "a": 1,
+        "rgb": 15368508
+      }
+    },
+    {
+      "query": "path:03_VIE_PRIVEE",
+      "color": {
+        "a": 1,
+        "rgb": 2278750
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.00709342560554,
+  "lineSizeMultiplier": 2.61782006920415,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 0.48961937716263,
+  "linkDistance": 101,
+  "scale": 0.7478537827650158,
+  "close": true
+}

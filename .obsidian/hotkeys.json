@@ -1,0 +1,37 @@
+{
+  "obsidian-enhancing-mindmap:Create New MindMap": [
+    {
+      "modifiers": [
+        "Shift"
+      ],
+      "key": "Key223"
+    }
+  ],
+  "templater-obsidian:99_SYSTEM/templates/tpl_triage_inbox.md": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "M"
+    }
+  ],
+  "templater-obsidian:99_SYSTEM/templates/cmd_build_fiche.md": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "B"
+    }
+  ],
+  "templater-obsidian:99_SYSTEM/templates/cmd_sync_validate.md": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "V"
+    }
+  ]
+}

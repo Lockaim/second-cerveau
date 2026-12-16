@@ -1,0 +1,24 @@
+# LaTeX build artifacts
+build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Obsidian local workspace state & volatile plugin caches
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/omnisearch/
+
+# OS
+.DS_Store
+Thumbs.db

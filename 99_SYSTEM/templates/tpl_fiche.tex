@@ -1,0 +1,88 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.7cm,bottom=1.7cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% --- Couleurs sobres pour fiches d'impression ---
+\definecolor{PrimaryAccent}{HTML}{1B365D}
+\definecolor{MutedText}{HTML}{4A5568}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{CalloutBg}{HTML}{F8FAFC}
+\definecolor{WarnAccent}{HTML}{9B2C2C}
+
+% --- Typographie anti-Overfull hbox ---
+\emergencystretch=1.5em
+\allowdisplaybreaks
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.38em}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.18em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.18em,topsep=0.2em}
+
+% --- En-têtes et pieds de page ---
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textbf{%%CATEGORY%%}}
+\fancyhead[R]{\small\color{MutedText}Fiche de révision STEM}
+\fancyfoot[L]{\small\color{MutedText}Second Cerveau — Fiche STEM}
+\fancyfoot[R]{\small\color{MutedText}MàJ : %%UPDATED%% \quad|\quad Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Styles de sections ---
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1.0em \@plus -0.2em \@minus -0.1em}%
+  {0.35em \@plus 0.1em}%
+  {\large\bfseries\color{PrimaryAccent}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-0.7em \@plus -0.15em \@minus -0.1em}%
+  {0.25em \@plus 0.08em}%
+  {\normalsize\bfseries\color{PrimaryAccent}}}
+\makeatother
+
+% --- Environnements de fiche ---
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}{Proposition}
+\newtheorem{exemple}{Exemple}
+
+\newenvironment{callout}[1]{%
+  \par\medskip
+  \noindent\color{PrimaryAccent}\textbf{#1}\par\vspace{0.15em}
+  \begin{quote}\small
+}{%
+  \end{quote}\par\medskip
+}
+
+\newenvironment{calloutwarn}[1]{%
+  \par\medskip
+  \noindent\color{WarnAccent}\textbf{#1}\par\vspace{0.15em}
+  \begin{quote}\small
+}{%
+  \end{quote}\par\medskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{PrimaryAccent} %%TITLE%%}\\[0.35em]
+  {\small\color{MutedText} Catégorie : \texttt{%%CATEGORY%%} \quad$\cdot$\quad Mise à jour : \texttt{%%UPDATED%%} \quad$\cdot$\quad Tags : \texttt{%%TAGS%%}}
+\end{center}
+\noindent\textcolor{RuleGray}{\rule{\linewidth}{0.8pt}}
+\vspace{0.25em}
+
+%%BODY%%
+
+\end{document}

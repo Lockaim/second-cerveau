@@ -1,0 +1,268 @@
+{
+  "main": {
+    "id": "35ec0e8b2610e78f",
+    "type": "split",
+    "children": [
+      {
+        "id": "5d79456d48f2a96a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6424944a57e61e35",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "6 GARDEN/Apprentissage/Philosophie/Dissert/Technique et efficacité.md",
+                "mode": "source",
+                "backlinks": true,
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "72a0a9771ed80ca7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "6 GARDEN/Apprentissage/Philosophie/Dissert/Technique et efficacité.md",
+                "mode": "source",
+                "backlinks": true,
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "04ad9a65fa6c7687",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.5.8"
+              }
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2f49295b262d8e38",
+    "type": "split",
+    "children": [
+      {
+        "id": "cc55fde36fd2363f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a65f181110a67994",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "064ba7e4f5f9edf3",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "étud",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "f92e0d3b00f72321",
+            "type": "leaf",
+            "state": {
+              "type": "starred",
+              "state": {}
+            }
+          },
+          {
+            "id": "b559da15241f7219",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 205
+  },
+  "right": {
+    "id": "99658fb851584735",
+    "type": "split",
+    "children": [
+      {
+        "id": "5c9d2c659f35ba40",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3572ba500f258116",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "6 GARDEN/Apprentissage/Philosophie/Dissert/Technique et efficacité.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "777a3754a2d4142f",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "6 GARDEN/Apprentissage/Philosophie/Dissert/Technique et efficacité.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "de31f13e618b0b08",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              }
+            }
+          },
+          {
+            "id": "b8c183e927464c4c",
+            "type": "leaf",
+            "state": {
+              "type": "advanced-tables-toolbar",
+              "state": {}
+            }
+          },
+          {
+            "id": "1b353088683577d0",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "6 GARDEN/Apprentissage/Philosophie/Dissert/Technique et efficacité.md"
+              }
+            }
+          },
+          {
+            "id": "e7dff074bd223030",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {}
+            }
+          },
+          {
+            "id": "3913b261290e3fbc",
+            "type": "leaf",
+            "state": {
+              "type": "dictionary-view",
+              "state": {}
+            }
+          },
+          {
+            "id": "dbc885ed9b971241",
+            "type": "leaf",
+            "state": {
+              "type": "review-queue-list-view",
+              "state": {}
+            }
+          },
+          {
+            "id": "2ead87ddd1ac2a1f",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              }
+            }
+          }
+        ],
+        "currentTab": 7
+      }
+    ],
+    "direction": "horizontal",
+    "width": 435.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "obsidian-advanced-slides:Show Slide Preview": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-spaced-repetition:Review flashcards": false,
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "gpt3-notes:GPT-3 Notes": false,
+      "omnisearch:Omnisearch": false,
+      "periodic-notes:Open today": false
+    }
+  },
+  "active": "04ad9a65fa6c7687",
+  "lastOpenFiles": [
+    "6 GARDEN/Apprentissage/Philosophie/Philosophie.md",
+    "6 GARDEN/Apprentissage/NSI/Terminale/P.O.O/Constructeurs et Destructeurs.md",
+    "6 GARDEN/Apprentissage/Philosophie/Dissert/Technique et efficacité.md",
+    "6 GARDEN/Apprentissage/Philosophie/Dissert",
+    "6 GARDEN/Apprentissage/NSI/Terminale/P.O.O/Classes.md",
+    "6 GARDEN/Apprentissage/Histoire/Terminale/Les régimes totalitaires/Totalitarisme Italien.md",
+    "6 GARDEN/Apprentissage/NSI/Terminale/P.O.O/Encapsulation.md",
+    "6 GARDEN/Apprentissage/NSI/Terminale/P.O.O/Méthodes.md",
+    "6 GARDEN/Apprentissage/Histoire/Terminale/Les régimes totalitaires/La genèse des régimes totalitaires/La genèse des régimes totalitaires.md",
+    "6 GARDEN/Apprentissage/Histoire/Terminale/Les régimes totalitaires/La genèse des régimes totalitaires/Mécontentement et Instabilité.md",
+    "6 GARDEN/Apprentissage/Histoire/Terminale/Les régimes totalitaires/La genèse des régimes totalitaires/L'idéologie Totalitaire.md",
+    "6 GARDEN/Apprentissage/Histoire/Terminale/Les régimes totalitaires/La genèse des régimes totalitaires/Effondrement des Institutions Démocratiques.md",
+    "6 GARDEN/Apprentissage/Histoire/Terminale/Les régimes totalitaires/La genèse des régimes totalitaires/Crise Économique.md",
+    "6 GARDEN/Apprentissage/Philosophie/La Conscience.md",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/Les dates.md",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/Les lieux.md",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/Le contexte.md",
+    "6 GARDEN/Apprentissage/Philosophie/Le temps.md",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/La forme du dialogue.md",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/les dates/Entretien entre Socrate et ses disciples.md",
+    "0 INBOX/mail.md",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/les dates/Rédaction du dialogue.md",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/les dates/Récit de l'entretien par Phédon (présence de Echécrate et un auditoire de pythagoricien ).md",
+    "4 ARCHIVE/Complexité/second cerveau/Zettelkasten.md",
+    "4 ARCHIVE/Complexité/second cerveau/second cerveau.md",
+    "4 ARCHIVE/Complexité/second cerveau/références croisées.md",
+    "4 ARCHIVE/Complexité/Complexité.md",
+    "6 GARDEN/Apprentissage/Espagnol/Terminale",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction/les dates",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon/Introduction",
+    "6 GARDEN/Apprentissage/Philosophie/Phédon",
+    "6 GARDEN/Apprentissage/NSI/Terminale/exposé",
+    "6 GARDEN/Apprent

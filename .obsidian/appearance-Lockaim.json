@@ -1,0 +1,9 @@
+{
+  "accentColor": "",
+  "cssTheme": "Things",
+  "enabledCssSnippets": [
+    "status-badges",
+    "dashboard-grid",
+    "custom-callouts"
+  ]
+}

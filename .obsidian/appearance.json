@@ -1,0 +1,8 @@
+{
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "status-badges",
+    "dashboard-grid",
+    "custom-callouts"
+  ]
+}
