@@ -1,6 +1,4 @@
 <%*
-const isWin = process.platform === "win32";
-const cmdName = isWin ? "Vault: Sync & Validate [Win]" : "Vault: Sync & Validate [Linux]";
-await tp.user[cmdName]();
+await tp.user["Vault: Sync & Validate"]();
 new Notice("Vault synchronisé et validé");
 -%>

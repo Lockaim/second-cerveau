@@ -4,20 +4,12 @@
   "templates_folder": "99_SYSTEM/templates",
   "templates_pairs": [
     [
-      "Vault: Sync & Validate [Win]",
+      "Vault: Sync & Validate",
       "py 99_SYSTEM/scripts/validate_brain.py --fix && py 99_SYSTEM/scripts/build_fiche.py --sync && py 99_SYSTEM/scripts/build_dashboard.py && py 99_SYSTEM/scripts/validate_brain.py --quiet"
     ],
     [
-      "Vault: Sync & Validate [Linux]",
-      "python3 99_SYSTEM/scripts/validate_brain.py --fix && python3 99_SYSTEM/scripts/build_fiche.py --sync && python3 99_SYSTEM/scripts/build_dashboard.py && python3 99_SYSTEM/scripts/validate_brain.py --quiet"
-    ],
-    [
-      "LaTeX: Build Active Fiche [Win]",
+      "LaTeX: Build Active Fiche",
       "py 99_SYSTEM/scripts/build_fiche.py --src \"%SRC%\" --out \"%OUT%\""
-    ],
-    [
-      "LaTeX: Build Active Fiche [Linux]",
-      "python3 99_SYSTEM/scripts/build_fiche.py --src \"$SRC\" --out \"$OUT\""
     ]
   ],
   "trigger_on_file_creation_mode": "folder",
