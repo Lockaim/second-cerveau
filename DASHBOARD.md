@@ -16,11 +16,15 @@ cssclasses: [dashboard]
 
 | Indicateur | Valeur |
 | :--- | :--- |
-| Notes de contenu actives | **20** |
-| Scolaire / Associatif / Privé | 15 / 4 / 1 |
-| Statuts (`inbox` / `en-cours` / `revise` / `archive`) | 0 / 17 / 3 / 0 |
+| Notes de contenu actives | **19** |
+| Scolaire / Associatif / Privé | 14 / 4 / 1 |
+| Statuts (`inbox` / `en-cours` / `revise` / `archive`) | 0 / 16 / 3 / 0 |
+| Maturité (`draft` / `growing` / `evergreen`) | 0 / 11 / 8 |
+| Fiches dues aujourd'hui (SM-2) | **0** |
 | Captures `00_INBOX/` | **0** |
 | Échéances actives suivies | **5** |
+| Liens suggérés en attente | **0** |
+| Audit hygiène (tags proches / assets orphelins / notes > 300L) | 23 / 1 / 1 |
 <!-- STATS:END -->
 
 > [!info]+ 1. Inbox à trier
@@ -61,6 +65,22 @@ cssclasses: [dashboard]
 > FROM ""
 > WHERE status = "en-cours" AND updated <= date(today) - dur(14 days) AND file.name != "DASHBOARD"
 > SORT updated ASC
+> ```
+
+> [!tip]+ 6. Échéances Athènes de la semaine
+> ```tasks
+> not done
+> path includes Mobilite_Admin
+> due before in 7 days
+> sort by due
+> ```
+
+> [!info]+ 7. Fiches dues aujourd'hui (SM-2)
+> ```dataview
+> TABLE category AS "Matière", stability AS "Stabilité (j)", next_review AS "Échéance"
+> FROM ""
+> WHERE next_review != null AND next_review <= date(today)
+> SORT next_review ASC
 > ```
 
 ## Connexions

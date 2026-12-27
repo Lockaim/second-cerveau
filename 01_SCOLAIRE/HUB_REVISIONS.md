@@ -42,6 +42,32 @@ cssclasses: [dashboard]
 > SORT updated ASC
 > ```
 
+> [!info]+ 5. Fiches dues aujourd'hui (SM-2)
+> ```dataview
+> TABLE category AS "Matière", stability AS "Stabilité (j)", next_review AS "Échéance"
+> FROM "01_SCOLAIRE"
+> WHERE next_review != null AND next_review <= date(today) AND file.name != "HUB_REVISIONS"
+> SORT next_review ASC
+> ```
+
+> [!danger]+ 6. Chapitres fréquents dans le carnet d'erreurs
+> ```dataview
+> TABLE length(rows) AS "Occurrences", rows.cause_erreur AS "Causes"
+> FROM "01_SCOLAIRE"
+> WHERE cause_erreur != null AND file.name != "HUB_REVISIONS"
+> GROUP BY chapitre
+> SORT length(rows) DESC
+> ```
+
+## Graphe des prérequis
+
+<!-- PREREQ-GRAPH:START -->
+```mermaid
+flowchart LR
+  info["Aucun prérequis YAML déclaré pour le moment"]
+```
+<!-- PREREQ-GRAPH:END -->
+
 ## Connexions
 
 - [[01_SCOLAIRE/README|01_SCOLAIRE — Pôle Académique]]

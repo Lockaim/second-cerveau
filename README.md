@@ -24,11 +24,26 @@ Système unifié de gestion des connaissances (Obsidian / Neovim + LaTeX + Pytho
 ## Commandes d'automatisation
 
 ```bash
-make validate                           # Valide YAML Frontmatter, liens [[...]] et orphelins
-make dashboard                          # Régénère DASHBOARD.md
-make all                                # Enchaîne validate + dashboard
-make fiche SRC=<note.md> OUT=<dossier>  # Compile une note STEM en PDF LaTeX
+py 99_SYSTEM/scripts/validate_brain.py --fix         # Valide, met à jour AUTO-INDEX et maillage BM25
+py 99_SYSTEM/scripts/build_fiche.py --sync           # Compilation PDF différentielle
+py 99_SYSTEM/scripts/build_fiche.py --recueil        # Recueils PDF unifiés par matière
+py 99_SYSTEM/scripts/build_anki.py                   # Export différentiel Anki (.apkg)
+py 99_SYSTEM/scripts/review_scheduler.py --file <note.md> --grade <1|2|3|4>
+py 99_SYSTEM/scripts/link_suggester.py               # Suggestions de liens dans 00_INBOX/
+py 99_SYSTEM/scripts/audit_health.py                 # Audit d'hygiène (tags, assets, notes longues)
+py 99_SYSTEM/scripts/ingest_pdf.py <pdf> --pole <dossier>
+py 99_SYSTEM/scripts/build_dashboard.py              # Régénère DASHBOARD.md et HUB_REVISIONS.md
+py -m pytest                                         # Exécute la suite de tests unitaires
 ```
+
+## Raccourcis Templater (Obsidian)
+
+| Raccourci | Template | Action |
+| :--- | :--- | :--- |
+| `Ctrl + Shift + M` | `tpl_triage_inbox.md` | Triage rapide d'une capture `00_INBOX/` |
+| `Ctrl + Shift + V` | `cmd_sync_validate.md` | Sync complète (validate + PDF + Anki + dashboard) |
+| `Ctrl + Shift + B` | `cmd_build_fiche.md` | Compile la fiche active en PDF LaTeX |
+| `Ctrl + Shift + R` | `cmd_review_note.md` | Évaluation SM-2 (`1..4`) et planification `next_review` |
 
 ## Connexions
 

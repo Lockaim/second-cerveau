@@ -136,3 +136,7 @@ $$
 #flashcards
 
 Question :: Réponse
+
+## Questions de cours
+
+- *Rappel actif sans regarder le cours :* énoncer les définitions, hypothèses clés et contre-exemples principaux.

@@ -5,11 +5,15 @@
   "templates_pairs": [
     [
       "Vault: Sync & Validate",
-      "py 99_SYSTEM/scripts/validate_brain.py --fix && py 99_SYSTEM/scripts/build_fiche.py --sync && py 99_SYSTEM/scripts/build_dashboard.py && py 99_SYSTEM/scripts/validate_brain.py --quiet"
+      "py 99_SYSTEM/scripts/validate_brain.py --fix && py 99_SYSTEM/scripts/build_fiche.py --sync && py 99_SYSTEM/scripts/build_anki.py && py 99_SYSTEM/scripts/build_dashboard.py && py 99_SYSTEM/scripts/validate_brain.py --quiet"
     ],
     [
       "LaTeX: Build Active Fiche",
       "py 99_SYSTEM/scripts/build_fiche.py --src \"%SRC%\" --out \"%OUT%\""
+    ],
+    [
+      "Spaced Repetition: Review Note",
+      "py 99_SYSTEM/scripts/review_scheduler.py --file \"%FILE%\" --grade %GRADE%"
     ]
   ],
   "trigger_on_file_creation_mode": "folder",
@@ -98,7 +102,8 @@
   "enabled_templates_hotkeys": [
     "99_SYSTEM/templates/tpl_triage_inbox.md",
     "99_SYSTEM/templates/cmd_sync_validate.md",
-    "99_SYSTEM/templates/cmd_build_fiche.md"
+    "99_SYSTEM/templates/cmd_build_fiche.md",
+    "99_SYSTEM/templates/cmd_review_note.md"
   ],
   "startup_templates": [],
   "intellisense_render": "1",

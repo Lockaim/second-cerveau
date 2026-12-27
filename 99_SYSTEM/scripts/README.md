@@ -15,9 +15,14 @@ Outillage autonome en Python 3 (bibliothèque standard uniquement, sans dépenda
 ## Scripts disponibles
 
 - `brain_utils.py` : module partagé de parsing YAML Frontmatter, extraction/résolution des liens `[[...]]` et découverte du dépôt.
-- `validate_brain.py` : valide chaque fichier `.md` (YAML Frontmatter complet, liens `[[...]]` cassés/ambigus, notes orphelines) et renvoie un code non nul à la moindre anomalie.
-- `build_dashboard.py` : génère [[DASHBOARD|DASHBOARD.md]] à la racine (inbox, notes `en-cours` par pôle, prochaines échéances).
-- `build_fiche.py` : convertit une note STEM Markdown via `99_SYSTEM/templates/tpl_fiche.tex` et compile en PDF en vérifiant l'absence d'erreurs et d'`Overfull \hbox`.
+- `validate_brain.py` : valide chaque fichier `.md`, calcule le maillage sémantique BM25 (`--fix`, protégé par garde-fou Git sauf `--force`) et la maturité (`draft`/`growing`/`evergreen`).
+- `build_dashboard.py` : met à jour [[DASHBOARD|DASHBOARD.md]] (stats, maturité, SM-2, audit) et le graphe Mermaid dans [[01_SCOLAIRE/HUB_REVISIONS|HUB_REVISIONS.md]].
+- `build_fiche.py` : compile une fiche STEM (`--src`/`--out`), synchronise en différentiel (`--sync`), ou génère un recueil par matière (`--recueil`).
+- `review_scheduler.py` : ordonnanceur SM-2 mettant à jour `last_reviewed`, `stability` et `next_review`.
+- `build_anki.py` : export différentiel des `#flashcards`, `[!definition]` et `[!theorem]` vers `build/anki_<categorie>.apkg`.
+- `link_suggester.py` : détecte les mentions de titres/alias non liées et écrit `00_INBOX/liens_suggeres.md`.
+- `audit_health.py` : détecte tags quasi-doublons (Levenshtein ≤ 2), assets orphelins et notes > 300 lignes.
+- `ingest_pdf.py` : déplace un PDF vers `99_SYSTEM/assets/` et crée une note squelette dans `00_INBOX/`.
 
 ## Connexions
 

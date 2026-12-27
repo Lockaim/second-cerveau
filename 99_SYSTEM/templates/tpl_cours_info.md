@@ -130,3 +130,7 @@ updated: <% tp.date.now("YYYY-MM-DD") %>
 #flashcards
 
 Question :: Réponse
+
+## Questions de cours
+
+- *Rappel actif sans regarder le cours :* expliquer les invariants, complexités et pièges mémoire/ABI.

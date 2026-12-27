@@ -13,6 +13,7 @@ build/
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Obsidian local workspace state & volatile plugin caches
 .obsidian/workspace.json

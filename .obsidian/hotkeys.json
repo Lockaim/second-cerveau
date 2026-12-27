@@ -33,5 +33,14 @@
       ],
       "key": "V"
     }
+  ],
+  "templater-obsidian:99_SYSTEM/templates/cmd_review_note.md": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "R"
+    }
   ]
 }

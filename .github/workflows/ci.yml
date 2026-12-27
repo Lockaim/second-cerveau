@@ -1,0 +1,52 @@
+name: Second Cerveau CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 99_SYSTEM/requirements.txt
+
+      - name: Run unit tests
+        run: pytest
+
+      - name: Validate vault (strict)
+        run: python 99_SYSTEM/scripts/validate_brain.py --strict
+
+      - name: Install lightweight LaTeX (TeX Live)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-lang-french \
+            texlive-fonts-recommended \
+            latexmk
+
+      - name: Build differential PDFs
+        run: python 99_SYSTEM/scripts/build_fiche.py --sync
+
+      - name: Upload generated PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: second-cerveau-fiches-pdf
+          path: build/**/*.pdf
+          if-no-files-found: warn

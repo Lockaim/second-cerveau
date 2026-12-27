@@ -686,24 +686,120 @@ def sync_fiches(
     return 1 if failed else 0
 
 
+def _shift_latex_sections(latex_body: str) -> str:
+    """Demote \\section* -> \\subsection* and \\subsection* -> \\subsubsection* for compendiums."""
+    shifted = latex_body.replace(r"\subsection*{", r"\subsubsection*{")
+    shifted = shifted.replace(r"\section*{", r"\subsection*{")
+    return shifted
+
+
+def _chapter_sort_key(item: tuple[Path, dict[str, object]]) -> tuple[int, str]:
+    """Sort compendium chapters by numeric chapitre/chapter frontmatter then filename."""
+    md_path, fm = item
+    raw_chap = fm.get("chapitre") or fm.get("chapter")
+    if raw_chap is not None:
+        m = re.search(r"\d+", str(raw_chap))
+        if m:
+            return (int(m.group(0)), md_path.name.lower())
+    return (9999, md_path.name.lower())
+
+
+def build_recueils(
+    root: Path,
+    build_dir: Path,
+    template_path: Path,
+    keep_aux: bool = False,
+) -> int:
+    """Compile unified per-subject PDF compendiums (build/RECUEIL_<MATIERE>.pdf)."""
+    if not template_path.is_file():
+        print(f"ERREUR : template LaTeX introuvable : {template_path}", file=sys.stderr)
+        return 1
+
+    template_text = template_path.read_text(encoding="utf-8")
+    by_subject: dict[str, list[tuple[Path, dict[str, object], str]]] = {}
+
+    for md_path in iter_markdown_files(root):
+        rel_path = to_posix_rel(md_path, root)
+        if not rel_path.startswith("01_SCOLAIRE/"):
+            continue
+        if md_path.name in SPECIAL_EXCLUDED_NAMES:
+            continue
+        raw = md_path.read_text(encoding="utf-8")
+        fm, body, parse_errors = parse_frontmatter(raw)
+        if parse_errors or "kanban-plugin" in fm:
+            continue
+        subject = md_path.parent.name.upper()
+        subject_slug = re.sub(r"[^A-Z0-9_]+", "_", subject).strip("_") or "SCOLAIRE"
+        by_subject.setdefault(subject_slug, []).append((md_path, fm, body))
+
+    if not by_subject:
+        print("[RECUEIL] Aucune fiche scolaire trouvée.")
+        return 0
+
+    build_dir.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    built = 0
+
+    for subject_slug, entries in sorted(by_subject.items()):
+        entries.sort(key=lambda item: _chapter_sort_key((item[0], item[1])))
+        parts: list[str] = [r"\tableofcontents", r"\newpage"]
+        latest_date = "2026-01-01"
+
+        for md_path, fm, body in entries:
+            title = str(fm.get("title", md_path.stem))
+            updated = str(fm.get("updated", ""))
+            if updated > latest_date:
+                latest_date = updated
+            converted = _shift_latex_sections(markdown_to_latex_body(body, title))
+            parts.append(r"\section{" + escape_latex(title) + "}")
+            parts.append(converted)
+            parts.append(r"\newpage")
+
+        if parts and parts[-1] == r"\newpage":
+            parts.pop()
+
+        tex_content = (
+            template_text.replace("%%TITLE%%", escape_latex(f"Recueil — {subject_slug}"))
+            .replace("%%CATEGORY%%", escape_latex(subject_slug.lower()))
+            .replace("%%UPDATED%%", escape_latex(latest_date))
+            .replace("%%TAGS%%", "recueil, revisions")
+            .replace("%%BODY%%", "\n\n".join(parts))
+        )
+        out_tex = build_dir / f"RECUEIL_{subject_slug}.tex"
+        out_tex.write_text(tex_content, encoding="utf-8", newline="\n")
+        rc = compile_tex(out_tex, build_dir, keep_aux=keep_aux)
+        if rc != 0:
+            failed += 1
+        else:
+            built += 1
+
+    print(f"[RECUEIL] {built} recueil(s) compilé(s), {failed} échec(s).")
+    return 1 if failed else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Convertit une note STEM Markdown en PDF LaTeX propre.")
     parser.add_argument("--src", type=Path, help="Chemin du fichier source (.md ou .tex)")
     parser.add_argument("--out", type=Path, help="Dossier de sortie pour .tex et .pdf")
     parser.add_argument("--sync", action="store_true", help="Compilation différentielle des fiches éligibles")
-    parser.add_argument("--root", type=Path, default=REPO_ROOT, help="Racine du dépôt (mode --sync)")
-    parser.add_argument("--build-dir", type=Path, default=None, help="Dossier build cible (mode --sync)")
+    parser.add_argument("--recueil", action="store_true", help="Génère un recueil PDF unifié par matière (01_SCOLAIRE)")
+    parser.add_argument("--root", type=Path, default=REPO_ROOT, help="Racine du dépôt (mode --sync/--recueil)")
+    parser.add_argument("--build-dir", type=Path, default=None, help="Dossier build cible")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="Template LaTeX cible")
     parser.add_argument("--keep-aux", action="store_true", help="Conserver les fichiers auxiliaires (.aux, .out)")
     args = parser.parse_args()
 
+    root = args.root.resolve()
+    build_dir = args.build_dir.resolve() if args.build_dir else (root / "build")
+
+    if args.recueil:
+        return build_recueils(root, build_dir, args.template, keep_aux=args.keep_aux)
+
     if args.sync:
-        root = args.root.resolve()
-        build_dir = args.build_dir.resolve() if args.build_dir else (root / "build")
         return sync_fiches(root, build_dir, args.template, keep_aux=args.keep_aux)
 
     if not args.src or not args.out:
-        parser.error("--src et --out sont requis hors mode --sync.")
+        parser.error("--src et --out sont requis hors mode --sync / --recueil.")
     return build_fiche(args.src, args.out, args.template, keep_aux=args.keep_aux)
 
 

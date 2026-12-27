@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import math
 import re
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 from brain_utils import (
     IGNORED_DIRS,
     REPO_ROOT,
+    NoteInfo,
     load_vault_notes,
     parse_frontmatter,
     to_posix_rel,
@@ -22,6 +24,7 @@ AUTO_INDEX_START = "<!-- AUTO-INDEX:START -->"
 AUTO_INDEX_END = "<!-- AUTO-INDEX:END -->"
 RELATED_START = "<!-- RELATED:START -->"
 RELATED_END = "<!-- RELATED:END -->"
+RELATED_LOCKED_MARKER = "<!-- RELATED:LOCKED -->"
 MANAGED_POLES = ("01_SCOLAIRE", "02_ASSOCIATIF", "03_VIE_PRIVEE")
 SPECIAL_EXCLUDED_NAMES = {"README.md", "DASHBOARD.md", "HUB_REVISIONS.md"}
 WIKILINK_SPAN_RE = re.compile(r"(!?\[\[)([^\[\]\n]+)(\]\])")
@@ -40,8 +43,21 @@ FR_STOPWORDS = {
     "y", "notes", "note", "connexes", "connexions", "revision", "revisions",
     "active", "cours", "fiche", "tp", "projet", "introduction", "resume", "bilan",
 }
-RELATED_MIN_SCORE = 0.12
+EN_STOPWORDS = {
+    "about", "after", "all", "also", "an", "and", "any", "are", "as", "at", "be",
+    "been", "but", "by", "can", "for", "from", "had", "has", "have", "in", "into",
+    "is", "it", "its", "more", "no", "not", "of", "on", "or", "other", "out",
+    "over", "such", "than", "that", "the", "their", "them", "then", "there",
+    "these", "they", "this", "to", "up", "use", "was", "we", "were", "what",
+    "when", "which", "who", "will", "with", "you", "your",
+}
+STOPWORDS = FR_STOPWORDS | EN_STOPWORDS
+RELATED_MIN_SCORE = 0.8
 RELATED_TOP_K = 3
+MATURITY_CALLOUT_RE = re.compile(
+    r"\[!(?:theorem|theoreme|definition|algo|piege|argument|important|warning)\]",
+    flags=re.IGNORECASE,
+)
 
 
 def to_snake_case_stem(stem: str) -> str:
@@ -258,11 +274,11 @@ def _update_auto_indexes(root: Path) -> int:
 
 
 def _tokenize_keywords(text: str) -> list[str]:
-    """Normalize text to ASCII lowercase tokens without accents or French stopwords."""
+    """Normalize text to ASCII lowercase tokens without accents or FR/EN stopwords."""
     norm = unicodedata.normalize("NFKD", text)
     ascii_only = "".join(ch for ch in norm if not unicodedata.combining(ch)).lower()
     raw_tokens = re.findall(r"[a-z0-9]+", ascii_only)
-    return [tok for tok in raw_tokens if len(tok) >= 2 and tok not in FR_STOPWORDS]
+    return [tok for tok in raw_tokens if len(tok) >= 2 and tok not in STOPWORDS]
 
 
 def _extract_h1_h2_headings(body: str) -> list[str]:
@@ -294,19 +310,18 @@ def _extract_h1_h2_headings(body: str) -> list[str]:
     return headings
 
 
-def _build_note_vector(frontmatter: dict[str, object], body: str) -> dict[str, float]:
-    """Build a weighted lexical feature vector from tags, category, title, and H1/H2."""
-    vec: dict[str, float] = {}
+def _build_note_tf(frontmatter: dict[str, object], body: str) -> dict[str, float]:
+    """Build a weighted term-frequency map from tags, category, title, and H1/H2."""
+    tf: dict[str, float] = {}
 
     def add_tokens(tokens: list[str], weight: float) -> None:
         for tok in tokens:
-            vec[tok] = vec.get(tok, 0.0) + weight
+            tf[tok] = tf.get(tok, 0.0) + weight
 
     tags = frontmatter.get("tags", [])
     if isinstance(tags, list):
         for tag in tags:
-            tag_str = str(tag)
-            add_tokens(_tokenize_keywords(tag_str), 3.0)
+            add_tokens(_tokenize_keywords(str(tag)), 3.0)
 
     add_tokens(_tokenize_keywords(str(frontmatter.get("category", ""))), 2.0)
     add_tokens(_tokenize_keywords(str(frontmatter.get("title", ""))), 2.0)
@@ -314,27 +329,50 @@ def _build_note_vector(frontmatter: dict[str, object], body: str) -> dict[str, f
     for heading in _extract_h1_h2_headings(body):
         add_tokens(_tokenize_keywords(heading), 1.0)
 
-    return vec
+    return tf
 
 
-def _cosine_similarity(vec_a: dict[str, float], vec_b: dict[str, float]) -> float:
-    """Compute cosine similarity between two sparse term-weight vectors."""
-    if not vec_a or not vec_b:
+def _bm25_similarity(
+    query_tf: dict[str, float],
+    doc_tf: dict[str, float],
+    idf: dict[str, float],
+    avg_dl: float,
+    k1: float = 1.5,
+    b: float = 0.75,
+) -> float:
+    """Compute BM25 relevance score between query_tf and doc_tf."""
+    if not query_tf or not doc_tf or avg_dl <= 0.0:
         return 0.0
-    if len(vec_a) > len(vec_b):
-        vec_a, vec_b = vec_b, vec_a
-    dot = sum(val * vec_b[k] for k, val in vec_a.items() if k in vec_b)
-    if dot <= 0.0:
-        return 0.0
-    norm_a = math.sqrt(sum(v * v for v in vec_a.values()))
-    norm_b = math.sqrt(sum(v * v for v in vec_b.values()))
-    if norm_a == 0.0 or norm_b == 0.0:
-        return 0.0
-    return dot / (norm_a * norm_b)
+    doc_len = sum(doc_tf.values())
+    score = 0.0
+    for term, q_weight in query_tf.items():
+        tf_val = doc_tf.get(term, 0.0)
+        if tf_val <= 0.0:
+            continue
+        term_idf = idf.get(term, 0.0)
+        denom = tf_val + k1 * (1.0 - b + b * (doc_len / avg_dl))
+        score += term_idf * ((tf_val * (k1 + 1.0)) / denom) * (1.0 + math.log1p(q_weight))
+    return score
+
+
+def _extract_pinned_related_lines(original: str) -> list[tuple[str, str]]:
+    """Return [(target_no_ext, full_line)] for human-validated '[validé]' links in RELATED block."""
+    match = RELATED_BLOCK_RE.search(original)
+    if not match:
+        return []
+    pinned: list[tuple[str, str]] = []
+    for line in match.group(0).splitlines():
+        stripped = line.strip()
+        if "[validé]" in stripped or "[valide]" in stripped.lower():
+            wl = WIKILINK_SPAN_RE.search(stripped)
+            if wl:
+                target = wl.group(2).split("|", 1)[0].split("#", 1)[0].strip()
+                pinned.append((target, stripped))
+    return pinned
 
 
 def _update_related_links(root: Path) -> int:
-    """Compute and update deterministic <!-- RELATED:START/END --> blocks for content notes."""
+    """Compute and update deterministic BM25 <!-- RELATED:START/END --> blocks for content notes."""
     notes, _ = load_vault_notes(root)
     eligible = [
         n
@@ -345,32 +383,58 @@ def _update_related_links(root: Path) -> int:
         and "%% kanban:settings" not in n.body
     ]
 
-    vectors = {
-        n.rel_path: _build_note_vector(n.frontmatter, n.body)
-        for n in eligible
+    if not eligible:
+        return 0
+
+    tfs = {n.rel_path: _build_note_tf(n.frontmatter, n.body) for n in eligible}
+    n_docs = len(eligible)
+    df: dict[str, int] = {}
+    total_len = 0.0
+    for tf in tfs.values():
+        total_len += sum(tf.values())
+        for term in tf:
+            df[term] = df.get(term, 0) + 1
+    avg_dl = total_len / n_docs if n_docs else 1.0
+    idf = {
+        term: math.log(1.0 + (n_docs - freq + 0.5) / (freq + 0.5))
+        for term, freq in df.items()
     }
 
     updated_count = 0
     for note in eligible:
-        vec_self = vectors[note.rel_path]
+        original = note.path.read_text(encoding="utf-8")
+        if RELATED_LOCKED_MARKER in original:
+            continue
+
+        pinned = _extract_pinned_related_lines(original)
+        pinned_targets = {target for target, _ in pinned}
+        note_cat = str(note.frontmatter.get("category", "")).strip().lower()
+        tf_self = tfs[note.rel_path]
+
         scored: list[tuple[float, str, str]] = []
         for other in eligible:
             if other.rel_path == note.rel_path:
                 continue
-            score = _cosine_similarity(vec_self, vectors[other.rel_path])
+            target_no_ext = other.rel_path[:-3]
+            if target_no_ext in pinned_targets:
+                continue
+            score = _bm25_similarity(tf_self, tfs[other.rel_path], idf, avg_dl)
+            other_cat = str(other.frontmatter.get("category", "")).strip().lower()
+            if note_cat and note_cat == other_cat:
+                score *= 1.25
             if score >= RELATED_MIN_SCORE:
                 other_title = str(other.frontmatter.get("title", other.path.stem)).replace("|", "-")
                 scored.append((score, other.rel_path, other_title))
 
         scored.sort(key=lambda item: (-item[0], item[1]))
-        top_matches = scored[:RELATED_TOP_K]
+        remaining_slots = max(0, RELATED_TOP_K - len(pinned))
+        top_matches = scored[:remaining_slots]
 
-        original = note.path.read_text(encoding="utf-8")
-        if top_matches:
-            link_lines = [
-                f"- [[{rel[:-3]}|{title}]]"
-                for _, rel, title in top_matches
-            ]
+        link_lines = [line for _, line in pinned] + [
+            f"- [[{rel[:-3]}|{title}]]" for _, rel, title in top_matches
+        ]
+
+        if link_lines:
             block = f"{RELATED_START}\n## Notes connexes\n" + "\n".join(link_lines) + f"\n{RELATED_END}"
             if RELATED_START in original and RELATED_END in original:
                 updated = RELATED_BLOCK_RE.sub(lambda _: block, original, count=1)
@@ -387,6 +451,50 @@ def _update_related_links(root: Path) -> int:
             updated_count += 1
 
     return updated_count
+
+
+def compute_note_maturity(note: NoteInfo, incoming_count: int) -> str:
+    """Compute objective note maturity ('draft' | 'growing' | 'evergreen')."""
+    clean_body = RELATED_BLOCK_RE.sub("", note.body)
+    non_empty_lines = sum(1 for ln in clean_body.splitlines() if ln.strip())
+    total_links = len(note.wikilinks) + incoming_count
+    has_active_structure = (
+        "#flashcards" in clean_body.lower()
+        or bool(MATURITY_CALLOUT_RE.search(clean_body))
+    )
+    if non_empty_lines >= 45 and total_links >= 3 and has_active_structure:
+        return "evergreen"
+    if non_empty_lines >= 15 and total_links >= 1:
+        return "growing"
+    return "draft"
+
+
+def _check_clean_git_tree(root: Path) -> list[str]:
+    """Return list of dirty tracked files (excluding build/) if inside a Git repo."""
+    if not (root / ".git").exists():
+        return []
+    try:
+        proc = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+    except OSError:
+        return []
+    if proc.returncode != 0:
+        return []
+    dirty: list[str] = []
+    for line in proc.stdout.splitlines():
+        if not line.strip():
+            continue
+        path_part = line[3:].strip()
+        if path_part.startswith("build/") or path_part == "build":
+            continue
+        dirty.append(line)
+    return dirty
 
 
 def fix_vault(root: Path, quiet: bool = False) -> list[str]:
@@ -408,9 +516,22 @@ def validate_vault(
     root: Path,
     strict_inbox: bool = False,
     fix: bool = False,
+    force: bool = False,
     quiet: bool = False,
 ) -> int:
     """Validate all Markdown notes and return 0 if clean, 1 on any anomaly."""
+    if fix and not force:
+        dirty = _check_clean_git_tree(root)
+        if dirty:
+            print(
+                "ERREUR : L'arbre Git contient des fichiers suivis modifiés non commités. "
+                "Commitez vos changements ou passez --force pour exécuter --fix.",
+                file=sys.stderr,
+            )
+            for item in dirty[:10]:
+                print(f"  {item}", file=sys.stderr)
+            return 1
+
     fix_warnings = fix_vault(root, quiet=quiet) if fix else []
 
     notes, index = load_vault_notes(root)
@@ -469,9 +590,23 @@ def validate_vault(
                     f"[ORPHAN] {note.rel_path}: note orpheline (aucun lien entrant [[...]] depuis une autre note)"
                 )
 
+    maturity_counts = {"draft": 0, "growing": 0, "evergreen": 0}
+    for note in notes:
+        if (
+            any(note.rel_path.startswith(f"{pole}/") for pole in MANAGED_POLES)
+            and note.path.name not in SPECIAL_EXCLUDED_NAMES
+            and "kanban-plugin" not in note.frontmatter
+        ):
+            m = compute_note_maturity(note, len(incoming[note.rel_path]))
+            maturity_counts[m] += 1
+
     if not quiet or errors:
         print(f"=== Validation Second Cerveau ({root}) ===")
-        print(f"Fichiers .md scannés : {len(notes)} | Liens [[...]] vérifiés : {total_links}")
+        print(
+            f"Fichiers .md scannés : {len(notes)} | Liens [[...]] vérifiés : {total_links} | "
+            f"Maturité (draft/growing/evergreen) : "
+            f"{maturity_counts['draft']}/{maturity_counts['growing']}/{maturity_counts['evergreen']}"
+        )
         for warn in warnings:
             print(warn)
         for info in infos:
@@ -492,14 +627,21 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Valide le Second Cerveau (YAML, liens, orphelins).")
     parser.add_argument("--root", type=Path, default=REPO_ROOT, help="Racine du dépôt")
     parser.add_argument(
+        "--strict",
         "--strict-inbox",
+        dest="strict_inbox",
         action="store_true",
         help="Traiter également les notes sans lien entrant dans 00_INBOX comme erreurs",
     )
     parser.add_argument(
         "--fix",
         action="store_true",
-        help="Renommer les notes en snake_case et mettre à jour les blocs AUTO-INDEX des README.md",
+        help="Renommer les notes en snake_case et mettre à jour les blocs AUTO-INDEX et RELATED",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Autoriser --fix même si des fichiers suivis par Git sont modifiés",
     )
     parser.add_argument("--quiet", action="store_true", help="N'afficher que les erreurs")
     args = parser.parse_args()
@@ -507,6 +649,7 @@ def main() -> int:
         args.root.resolve(),
         strict_inbox=args.strict_inbox,
         fix=args.fix,
+        force=args.force,
         quiet=args.quiet,
     )
 

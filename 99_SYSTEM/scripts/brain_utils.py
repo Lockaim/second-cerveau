@@ -14,7 +14,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 IGNORED_DIRS = {
     ".git",
+    ".github",
     ".obsidian",
+    ".pytest_cache",
     ".trash",
     ".vscode",
     "__pycache__",
@@ -35,7 +37,8 @@ REQUIRED_FIELDS = (
 VALID_DOMAINS = {"scolaire", "associatif", "prive"}
 VALID_TYPES = {"cours", "fiche-latex", "projet", "tp", "evenement", "suivi"}
 VALID_STATUSES = {"inbox", "en-cours", "revise", "archive"}
-DATE_FIELDS = ("updated", "deadline", "echeance")
+VALID_MATURITIES = {"draft", "growing", "evergreen"}
+DATE_FIELDS = ("updated", "deadline", "echeance", "last_reviewed", "next_review")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 WIKILINK_RE = re.compile(r"!?\[\[([^\[\]\n]+)\]\]")
@@ -298,6 +301,29 @@ def validate_frontmatter_schema(data: dict[str, Any]) -> list[str]:
             dt.date.fromisoformat(date_val)
         except ValueError:
             errors.append(f"Champ '{date_key}' n'est pas une date calendaire valide: '{date_val}'")
+
+    for list_key in ("prerequisites", "aliases"):
+        if list_key in data:
+            val = data[list_key]
+            if not isinstance(val, list) or any(not isinstance(item, str) or not item.strip() for item in val):
+                errors.append(f"Champ '{list_key}' doit être une liste de chaînes non vides")
+
+    for str_key in ("source", "code_impl"):
+        if str_key in data and not isinstance(data[str_key], str):
+            errors.append(f"Champ '{str_key}' doit être une chaîne")
+
+    if "maturity" in data and data["maturity"] not in VALID_MATURITIES:
+        errors.append(
+            f"Champ 'maturity' invalide: '{data['maturity']}' (attendu: {sorted(VALID_MATURITIES)})"
+        )
+
+    if "stability" in data:
+        try:
+            stab = float(data["stability"])
+            if stab <= 0:
+                errors.append("Champ 'stability' doit être un nombre strictement positif")
+        except (TypeError, ValueError):
+            errors.append(f"Champ 'stability' invalide: '{data['stability']}' (nombre attendu)")
 
     return errors
 

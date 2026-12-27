@@ -22,8 +22,14 @@ Modèles normalisés respectant le YAML Frontmatter obligatoire (`title`, `domai
 6. **Sport & Nutrition** : [[99_SYSTEM/templates/tpl_sport_nutrition|tpl_sport_nutrition.md]] (Suivi sans lactose, sans courgettes, sans poivrons)
 7. **Triage Inbox** : [[99_SYSTEM/templates/tpl_triage_inbox|tpl_triage_inbox.md]] (Macro de classement rapide `00_INBOX/` → pôles)
 8. **Kanban** : [[99_SYSTEM/templates/tpl_kanban|tpl_kanban.md]] (Tableau de pilotage à 4 colonnes)
-9. **Commande Sync & Validate** : [[99_SYSTEM/templates/cmd_sync_validate|cmd_sync_validate.md]] (Exécute `make all`)
-10. **Commande Build Fiche** : [[99_SYSTEM/templates/cmd_build_fiche|cmd_build_fiche.md]] (Exécute `make fiche` sur la note active)
+9. **Carnet d'erreurs** : [[99_SYSTEM/templates/tpl_carnet_erreurs|tpl_carnet_erreurs.md]] (Analyse d'erreurs TD/annales)
+10. **Annale d'examen** : [[99_SYSTEM/templates/tpl_annale|tpl_annale.md]] (Suivi d'annales chronométrées)
+11. **Suivi Athènes (ACG)** : [[99_SYSTEM/templates/tpl_suivi_athenes|tpl_suivi_athenes.md]] (ECTS, Learning Agreement, checklist & budget)
+12. **Argumentaire éloquence** : [[99_SYSTEM/templates/tpl_arg_eloquence|tpl_arg_eloquence.md]] (Fiche RaiseYourVoice thèse/antithèse/procédé)
+13. **Revue hebdomadaire** : [[99_SYSTEM/templates/tpl_revue_hebdo|tpl_revue_hebdo.md]] (Bilan hebdo Dataview & Tasks)
+14. **Commande Sync & Validate** : [[99_SYSTEM/templates/cmd_sync_validate|cmd_sync_validate.md]] (`Ctrl + Shift + V`)
+15. **Commande Build Fiche** : [[99_SYSTEM/templates/cmd_build_fiche|cmd_build_fiche.md]] (`Ctrl + Shift + B`)
+16. **Commande Review Note (SM-2)** : [[99_SYSTEM/templates/cmd_review_note|cmd_review_note.md]] (`Ctrl + Shift + R`)
 
 ## Connexions
 

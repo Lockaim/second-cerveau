@@ -1,0 +1,2 @@
+#!/bin/sh
+py 99_SYSTEM/scripts/validate_brain.py --quiet
