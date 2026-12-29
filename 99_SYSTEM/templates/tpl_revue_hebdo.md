@@ -49,6 +49,18 @@ due before in 7 days
 sort by due
 ```
 
+## 5. Suivi Sport & Nutrition
+
+- Miroir de la semaine : [[03_VIE_PRIVEE/Sport_Nutrition/planning_hebdo|Planning hebdomadaire]]
+- Objectifs & garde-fou : [[03_VIE_PRIVEE/Sport_Nutrition/profil_nutrition|Profil nutritionnel]]
+
+```dataview
+TABLE type, status, kcal, proteines AS "P (g)", updated
+FROM "03_VIE_PRIVEE/Sport_Nutrition"
+WHERE file.name != "README"
+SORT updated DESC
+```
+
 ## Connexions
 
 - [[DASHBOARD|Tableau de bord]]

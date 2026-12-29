@@ -22,9 +22,10 @@ Activer pour les fiches de **STAFF_COM**, la logistique de **RaiseYourVoice** (`
    - Zéro prose vague : transformer chaque objectif en **tableaux structurés** (Qui / Quoi / Quand / Statut), **checklists vérifiables** (`- [ ]`) et **rétroplannings datés** (`J-X` + date ISO `YYYY-MM-DD`).
    - Synchroniser toute échéance importante avec le champ `deadline: YYYY-MM-DD` du frontmatter YAML afin qu'elle apparaisse automatiquement dans [[DASHBOARD|DASHBOARD.md]].
 2. **Contraintes alimentaires STRICTES et NON NÉGOCIABLES (`Sport_Nutrition/`)**
-   - **100 % SANS LACTOSE** : bannir lait de vache/chèvre/brebis, beurre, crème fraîche, fromage, yaourt laitier, lactosérum et *whey* contenant du lactose. Vérifier aussi les ingrédients cachés (sauces préparées, viennoiseries, charcuteries industrielles, chocolat au lait).
-   - **SANS COURGETTES NI POIVRONS** : bannir courgettes et poivrons sous toutes leurs formes (frais, cuits, purées, ratatouilles, woks, mélanges surgelés ou sauces).
-   - **Calcul des macros vérifié** : chaque plan alimentaire doit afficher les grammes de Protéines ($P$), Glucides ($G$), Lipides ($L$) par repas et le total journalier cohérent avec $\text{kcal} \approx 4P + 4G + 9L$ ($\pm 3\%$).
+   - Source de vérité unique : [[03_VIE_PRIVEE/Sport_Nutrition/profil_nutrition|profil_nutrition.md]] (synchronisée avec **Daily Cuisine** via `sync_nutrition.py`).
+   - **100 % SANS LACTOSE** : bannir lait de vache/chèvre/brebis, beurre, crème fraîche/liquide, fromage, yaourt laitier et lactose caché. **Whey autorisée** (liste blanche) ainsi que les boissons/crèmes/yaourts végétaux.
+   - **SANS COURGETTES/COURGES NI POIVRONS/PIMENTS/PAPRIKA** : bannir courgettes, courges, poivrons, piments et paprika sous toutes leurs formes. **Concombre autorisé**.
+   - **Calcul des macros vérifié** : chaque plan alimentaire ou recette doit afficher les grammes de Protéines ($P$), Glucides ($G$), Lipides ($L$) et le total kcal cohérent avec $\text{kcal} \approx 4P + 4G + 9L$ ($\pm 3\%$), vérifié automatiquement par `validate_brain.py`.
 3. **Gestion du risque opérationnel**
    - Pour tout événement associatif ou démarche administrative (échange international, visa, logement), prévoir explicitement les dépendances critiques, les délais incompressibles et un plan de secours.
 

@@ -35,7 +35,7 @@ REQUIRED_FIELDS = (
 )
 
 VALID_DOMAINS = {"scolaire", "associatif", "prive"}
-VALID_TYPES = {"cours", "fiche-latex", "projet", "tp", "evenement", "suivi"}
+VALID_TYPES = {"cours", "fiche-latex", "projet", "tp", "evenement", "suivi", "recette"}
 VALID_STATUSES = {"inbox", "en-cours", "revise", "archive"}
 VALID_MATURITIES = {"draft", "growing", "evergreen"}
 DATE_FIELDS = ("updated", "deadline", "echeance", "last_reviewed", "next_review")
