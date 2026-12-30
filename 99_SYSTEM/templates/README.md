@@ -30,6 +30,7 @@ Modèles normalisés respectant le YAML Frontmatter obligatoire (`title`, `domai
 14. **Commande Sync & Validate** : [[99_SYSTEM/templates/cmd_sync_validate|cmd_sync_validate.md]] (`Ctrl + Shift + V`)
 15. **Commande Build Fiche** : [[99_SYSTEM/templates/cmd_build_fiche|cmd_build_fiche.md]] (`Ctrl + Shift + B`)
 16. **Commande Review Note (SM-2)** : [[99_SYSTEM/templates/cmd_review_note|cmd_review_note.md]] (`Ctrl + Shift + R`)
+17. **Recette (Daily Cuisine)** : [[99_SYSTEM/templates/tpl_recette|tpl_recette.md]] (`type: recette`, synchronisable avec `daily-cuisine.json`)
 
 ## Connexions
 

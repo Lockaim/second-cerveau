@@ -68,6 +68,19 @@ def _render_stats_block(root: Path, today: dt.date) -> str:
     audit = run_audit(root)
     suggested_count = len(find_link_suggestions(root))
 
+    nutrition_row: list[str] = []
+    if (root / "03_VIE_PRIVEE" / "Sport_Nutrition" / "profil_nutrition.md").is_file():
+        from nutrition_utils import RECIPES_DIR_REL, compute_needs, load_nutrition_profile
+
+        cfg = load_nutrition_profile(root)
+        needs = compute_needs(cfg["profile"])
+        rec_dir = root / RECIPES_DIR_REL
+        rec_count = sum(1 for p in rec_dir.glob("*.md") if p.name != "README.md") if rec_dir.is_dir() else 0
+        if needs:
+            nutrition_row.append(
+                f"| Nutrition (cible / recettes) | **{round(needs['target'])} kcal** ({round(needs['p'])} g P) · {rec_count} recettes |"
+            )
+
     lines = [
         STATS_START,
         f"> Statistiques générées automatiquement le `{today_iso}` par `99_SYSTEM/scripts/build_dashboard.py`.",
@@ -83,6 +96,7 @@ def _render_stats_block(root: Path, today: dt.date) -> str:
         f"| Échéances actives suivies | **{deadlines_count}** |",
         f"| Liens suggérés en attente | **{suggested_count}** |",
         f"| Audit hygiène (tags proches / assets orphelins / notes > 300L) | {len(audit['near_duplicate_tags'])} / {len(audit['orphan_assets'])} / {len(audit['long_notes'])} |",
+        *nutrition_row,
         STATS_END,
     ]
     return "\n".join(lines)

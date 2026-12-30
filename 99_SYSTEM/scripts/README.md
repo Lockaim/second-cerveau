@@ -23,6 +23,8 @@ Outillage autonome en Python 3 (bibliothèque standard uniquement, sans dépenda
 - `link_suggester.py` : détecte les mentions de titres/alias non liées et écrit `00_INBOX/liens_suggeres.md`.
 - `audit_health.py` : détecte tags quasi-doublons (Levenshtein ≤ 2), assets orphelins et notes > 300 lignes.
 - `ingest_pdf.py` : déplace un PDF vers `99_SYSTEM/assets/` et crée une note squelette dans `00_INBOX/`.
+- `nutrition_utils.py` : calculs Mifflin-St Jeor (14 micros), filtre allergènes (concombre et whey autorisés), codecs Markdown recettes/profil et validation `[NUTRITION]` (`4P + 4G + 9L` ±3 %).
+- `sync_nutrition.py` : pont bidirectionnel entre Obsidian (`profil_nutrition.md`, `recettes/*.md`, `planning_hebdo.md`) et la PWA **Daily Cuisine** (`build/daily-cuisine.json` et GitHub Gist via `DAILY_CUISINE_GIST_TOKEN`).
 
 ## Connexions
 

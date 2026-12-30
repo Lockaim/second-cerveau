@@ -5,26 +5,27 @@ category: systeme
 type: suivi
 status: revise
 tags: [dashboard, pilotage, index]
-updated: 2026-12-16
+updated: 2026-12-29
 cssclasses: [dashboard]
 ---
 
 # Tableau de bord — Second Cerveau
 
 <!-- STATS:START -->
-> Statistiques générées automatiquement le `2026-12-16` par `99_SYSTEM/scripts/build_dashboard.py`.
+> Statistiques générées automatiquement le `2026-12-29` par `99_SYSTEM/scripts/build_dashboard.py`.
 
 | Indicateur | Valeur |
 | :--- | :--- |
-| Notes de contenu actives | **19** |
-| Scolaire / Associatif / Privé | 14 / 4 / 1 |
-| Statuts (`inbox` / `en-cours` / `revise` / `archive`) | 0 / 16 / 3 / 0 |
-| Maturité (`draft` / `growing` / `evergreen`) | 0 / 11 / 8 |
+| Notes de contenu actives | **31** |
+| Scolaire / Associatif / Privé | 14 / 4 / 13 |
+| Statuts (`inbox` / `en-cours` / `revise` / `archive`) | 0 / 17 / 14 / 0 |
+| Maturité (`draft` / `growing` / `evergreen`) | 0 / 23 / 8 |
 | Fiches dues aujourd'hui (SM-2) | **0** |
 | Captures `00_INBOX/` | **0** |
 | Échéances actives suivies | **5** |
 | Liens suggérés en attente | **0** |
 | Audit hygiène (tags proches / assets orphelins / notes > 300L) | 23 / 1 / 1 |
+| Nutrition (cible / recettes) | **2672 kcal** (118 g P) · 10 recettes |
 <!-- STATS:END -->
 
 > [!info]+ 1. Inbox à trier

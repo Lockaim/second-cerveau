@@ -55,8 +55,9 @@ updated: <% tp.date.now("YYYY-MM-DD") %>
 # <% rawTitle %>
 
 > [!WARNING] Contraintes alimentaires strictes (NON NÉGOCIABLES)
-> - **100 % SANS LACTOSE** : aucun lait animal, crème, beurre classique, fromage laitier, yaourt laitier ou whey concentrée contenant du lactose. Privilégier boissons végétales enrichies, huiles végétales, œufs, viandes/poissons, légumineuses ou isolat végétal.
-> - **ZÉRO COURGETTE · ZÉRO POIVRON** : exclure totalement courgettes et poivrons (frais, cuits, surgelés, ratatouille, mélanges préparés ou épices à base de poivron doux/paprika si sensible — préférer épices pures vérifiées).
+> - **100 % SANS LACTOSE** : aucun lait animal, crème laitière, beurre classique, fromage laitier ou yaourt laitier. **Whey autorisée** (liste blanche) ainsi que les alternatives végétales (boisson/crème/yaourt soja ou avoine, isolat végétal).
+> - **ZÉRO COURGETTE/COURGE · ZÉRO POIVRON/PIMENT/PAPRIKA** : exclure courgettes, courges, poivrons, piments et paprika. **Concombre autorisé**.
+> - Référence unique : [[03_VIE_PRIVEE/Sport_Nutrition/profil_nutrition|Profil nutritionnel]].
 
 ---
 

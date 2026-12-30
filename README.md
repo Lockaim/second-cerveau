@@ -33,6 +33,8 @@ py 99_SYSTEM/scripts/link_suggester.py               # Suggestions de liens dans
 py 99_SYSTEM/scripts/audit_health.py                 # Audit d'hygiène (tags, assets, notes longues)
 py 99_SYSTEM/scripts/ingest_pdf.py <pdf> --pole <dossier>
 py 99_SYSTEM/scripts/build_dashboard.py              # Régénère DASHBOARD.md et HUB_REVISIONS.md
+py 99_SYSTEM/scripts/sync_nutrition.py --refresh --no-remote  # Pont local Daily Cuisine (NEEDS + planning_hebdo + build/daily-cuisine.json)
+py 99_SYSTEM/scripts/sync_nutrition.py --gist        # Synchro Gist privé (requiert DAILY_CUISINE_GIST_TOKEN)
 py -m pytest                                         # Exécute la suite de tests unitaires
 ```
 

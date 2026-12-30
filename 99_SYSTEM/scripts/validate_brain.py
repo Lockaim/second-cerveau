@@ -19,6 +19,7 @@ from brain_utils import (
     parse_frontmatter,
     to_posix_rel,
 )
+from nutrition_utils import validate_nutrition_notes
 
 AUTO_INDEX_START = "<!-- AUTO-INDEX:START -->"
 AUTO_INDEX_END = "<!-- AUTO-INDEX:END -->"
@@ -589,6 +590,8 @@ def validate_vault(
                 errors.append(
                     f"[ORPHAN] {note.rel_path}: note orpheline (aucun lien entrant [[...]] depuis une autre note)"
                 )
+
+    errors.extend(validate_nutrition_notes(root, notes))
 
     maturity_counts = {"draft": 0, "growing": 0, "evergreen": 0}
     for note in notes:
