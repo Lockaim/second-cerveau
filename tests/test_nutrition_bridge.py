@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import shutil
 from pathlib import Path
 
@@ -11,7 +10,6 @@ import nutrition_utils
 import sync_nutrition
 import validate_brain
 
-DEFAULT_DATA_JSON = Path("/home/antigravity/daily-cuisine/default-data.json")
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -139,11 +137,29 @@ def test_macro_coherence_check() -> None:
 
 def test_roundtrip_import_and_build_state(tmp_path: Path) -> None:
     _setup_minimal_sport_vault(tmp_path)
-    source = (
-        json.loads(DEFAULT_DATA_JSON.read_text(encoding="utf-8"))
-        if DEFAULT_DATA_JSON.is_file()
-        else json.loads((REPO_ROOT / "build" / "daily-cuisine.json").read_text(encoding="utf-8"))
+    source = sync_nutrition.build_state_from_vault(
+        REPO_ROOT,
+        base_state=sync_nutrition._empty_state("2026-12-29T00:00:00.000Z"),
     )
+    source["meals"]["0_0"] = {
+        "id": "m-0-0",
+        "recipeId": "pancakes",
+        "portions": 1,
+        "storage": "minute",
+        "status": "todo",
+        "datePrep": None,
+    }
+    source["shopping"] = [
+        {
+            "id": "s-1",
+            "group": "Féculents & légumes",
+            "name": "Concombre",
+            "qty": "1",
+            "done": False,
+            "auto": False,
+            "updatedAt": "2026-12-29T00:00:00.000Z",
+        }
+    ]
     stats = sync_nutrition.write_state_to_vault(tmp_path, source)
     assert stats["recipes_written"] == 10
     assert (tmp_path / nutrition_utils.PROFILE_REL).is_file()
