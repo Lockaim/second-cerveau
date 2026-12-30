@@ -15,10 +15,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Obsidian local workspace state & volatile plugin caches
+# Obsidian local workspace state & community plugin binaries/data
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
-.obsidian/plugins/omnisearch/
+.obsidian/plugins/
 
 # OS
 .DS_Store

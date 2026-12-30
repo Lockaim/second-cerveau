@@ -39,6 +39,7 @@ jobs:
             texlive-latex-extra \
             texlive-lang-french \
             texlive-fonts-recommended \
+            lmodern \
             latexmk
 
       - name: Build differential PDFs
