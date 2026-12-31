@@ -19,6 +19,7 @@ __pycache__/
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/plugins/
+.obsidian/themes/
 
 # OS
 .DS_Store

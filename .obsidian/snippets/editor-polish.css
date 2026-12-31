@@ -1,0 +1,166 @@
+/* Finitions éditeur Dark Mode (Properties compactes, hiérarchie H1-H4, code, LaTeX, tâches, tableaux, scrollbars) */
+
+/* --- Panneau Properties compact et discret --- */
+.metadata-container {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.metadata-container .metadata-properties-heading {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.25rem;
+}
+
+.metadata-container .metadata-property {
+  min-height: 26px;
+}
+
+.metadata-container .metadata-property-key {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- Hiérarchie typographique H1–H4 (Lecture + Live Preview) --- */
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  letter-spacing: -0.02em;
+  font-weight: 720;
+  padding-bottom: 0.32rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  letter-spacing: -0.015em;
+  font-weight: 680;
+  color: #6ee7b7;
+  margin-top: 1.6em;
+}
+
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  letter-spacing: -0.01em;
+  font-weight: 640;
+  color: #e2e8f0;
+  margin-top: 1.35em;
+}
+
+.markdown-rendered h4,
+.HyperMD-header-4 {
+  font-size: 0.96rem;
+  font-weight: 630;
+  letter-spacing: 0.015em;
+  color: var(--text-muted);
+  margin-top: 1.15em;
+}
+
+/* --- Blocs de code et code en ligne --- */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  background-color: #11161c;
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  border-radius: 5px;
+  padding: 0.1em 0.38em;
+  font-size: 0.88em;
+  background-color: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+/* --- Équations LaTeX / MathJax centrées et encadrées --- */
+mjx-container[display="true"] {
+  display: block !important;
+  margin: 0.9rem auto !important;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* --- Checkboxes / tâches modernes --- */
+input[type="checkbox"].task-list-item-checkbox {
+  border-radius: 5px;
+  border: 1.5px solid rgba(148, 163, 184, 0.55);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked {
+  background-color: #34d399;
+  border-color: #34d399;
+}
+
+li.task-list-item.is-checked,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="X"] {
+  opacity: 0.62;
+}
+
+/* --- Tableaux Markdown propres --- */
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-rendered thead th {
+  background-color: rgba(255, 255, 255, 0.035);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 0.5rem 0.7rem;
+}
+
+.markdown-rendered tbody td {
+  padding: 0.48rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown-rendered tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* --- Scrollbars fines et discrètes --- */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.42);
+}
