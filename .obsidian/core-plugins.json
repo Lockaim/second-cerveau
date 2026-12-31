@@ -25,9 +25,9 @@
   "workspaces": false,
   "file-recovery": true,
   "publish": false,
-  "sync": false,
+  "sync": true,
   "properties": true,
   "footnotes": false,
   "bases": true,
-  "webviewer": false
+  "webviewer": true
 }
