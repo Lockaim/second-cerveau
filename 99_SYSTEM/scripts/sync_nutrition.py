@@ -66,6 +66,10 @@ def _empty_state(updated_at: str = "1970-01-01T00:00:00.000Z") -> dict[str, Any]
         "prepSessions": [],
         "shopping": [],
         "deletedShopping": [],
+        "dailyLogs": {},
+        "weekHistory": [],
+        "pantry": [],
+        "shopGroupOrder": [],
     }
 
 
@@ -96,6 +100,34 @@ def _normalize_state(raw: dict[str, Any] | None) -> dict[str, Any]:
         base["shopping"] = copy.deepcopy(raw["shopping"])
     if isinstance(raw.get("deletedShopping"), list):
         base["deletedShopping"] = sorted({str(x) for x in raw["deletedShopping"]})
+    if isinstance(raw.get("dailyLogs"), dict):
+        logs: dict[str, dict[str, Any]] = {}
+        for date_key, entry in raw["dailyLogs"].items():
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(date_key)) or not isinstance(entry, dict):
+                continue
+            logs[str(date_key)] = {
+                "date": str(date_key),
+                "weightKg": entry.get("weightKg"),
+                "sleepHours": entry.get("sleepHours"),
+                "energy": entry.get("energy"),
+                "waterMl": int(round(float(entry.get("waterMl") or 0))),
+                "extras": copy.deepcopy(entry.get("extras") if isinstance(entry.get("extras"), list) else []),
+                "updatedAt": str(entry.get("updatedAt") or base["updatedAt"]),
+            }
+        base["dailyLogs"] = logs
+    if isinstance(raw.get("weekHistory"), list):
+        hist = [copy.deepcopy(w) for w in raw["weekHistory"] if isinstance(w, dict) and w.get("weekId")]
+        hist.sort(key=lambda w: str(w.get("weekId") or ""), reverse=True)
+        base["weekHistory"] = hist[:52]
+    if isinstance(raw.get("pantry"), list):
+        base["pantry"] = sorted({str(x).strip() for x in raw["pantry"] if str(x).strip()})
+    if isinstance(raw.get("shopGroupOrder"), list):
+        seen: list[str] = []
+        for g in raw["shopGroupOrder"]:
+            gs = str(g).strip()
+            if gs and gs not in seen:
+                seen.append(gs)
+        base["shopGroupOrder"] = seen
     return base
 
 
@@ -134,10 +166,31 @@ def merge_states(local_raw: dict[str, Any] | None, remote_raw: dict[str, Any] | 
         prev = shop_map.get(iid)
         shop_map[iid] = copy.deepcopy(item) if prev is None else copy.deepcopy(_pick_newer(prev, item))
 
+    daily_logs: dict[str, dict[str, Any]] = {}
+    for date_key in set(local["dailyLogs"].keys()) | set(remote["dailyLogs"].keys()):
+        la = local["dailyLogs"].get(date_key)
+        rb = remote["dailyLogs"].get(date_key)
+        if la and rb:
+            daily_logs[date_key] = copy.deepcopy(_pick_newer(la, rb))
+        else:
+            daily_logs[date_key] = copy.deepcopy(la or rb)
+
+    history_map: dict[str, dict[str, Any]] = {}
+    for entry in [*local["weekHistory"], *remote["weekHistory"]]:
+        wid = str(entry.get("weekId") or "")
+        if not wid:
+            continue
+        prev = history_map.get(wid)
+        if prev is None or str(entry.get("archivedAt") or "") > str(prev.get("archivedAt") or ""):
+            history_map[wid] = copy.deepcopy(entry)
+    week_history = sorted(history_map.values(), key=lambda w: str(w.get("weekId") or ""), reverse=True)[:52]
+
     merged["recipes"] = recipes
     merged["deletedRecipes"] = sorted(deleted_recipes)
     merged["shopping"] = list(shop_map.values())
     merged["deletedShopping"] = sorted(deleted_shopping)
+    merged["dailyLogs"] = daily_logs
+    merged["weekHistory"] = week_history
     merged["updatedAt"] = remote["updatedAt"] if remote_newer else local["updatedAt"]
     return merged
 
@@ -334,13 +387,59 @@ def _render_planning_block(state: dict[str, Any], recipe_stems: dict[str, str]) 
         groups: dict[str, list[dict[str, Any]]] = {}
         for item in shopping:
             groups.setdefault(str(item.get("group") or "Autres"), []).append(item)
-        for group_name, items in groups.items():
+        ordered_groups = list(dict.fromkeys([*(state.get("shopGroupOrder") or []), *groups.keys()]))
+        for group_name in ordered_groups:
+            items = groups.get(group_name)
+            if not items:
+                continue
             lines.append(f"**{group_name}**")
             for item in items:
                 mark = "x" if item.get("done") else " "
                 qty = f" ({item['qty']})" if item.get("qty") else ""
                 lines.append(f"- [{mark}] {item.get('name', '')}{qty}")
             lines.append("")
+
+    pantry = state.get("pantry") or []
+    if pantry:
+        lines.extend(["### Garde-manger (en stock)", "", ", ".join(str(x) for x in pantry), ""])
+
+    daily_logs = state.get("dailyLogs") or {}
+    if daily_logs:
+        lines.extend(
+            [
+                "### Suivi quotidien",
+                "",
+                "| Date | Poids (kg) | Sommeil (h) | Énergie (/10) | Eau (L) | Extras (kcal) |",
+                "| :--- | :--- | :--- | :--- | :--- | :--- |",
+            ]
+        )
+        for date_key in sorted(daily_logs.keys(), reverse=True)[:14]:
+            log = daily_logs[date_key]
+            w = f"{log['weightKg']}" if log.get("weightKg") is not None else "—"
+            sl = f"{log['sleepHours']}" if log.get("sleepHours") is not None else "—"
+            en = f"{log['energy']}" if log.get("energy") is not None else "—"
+            water_l = f"{(float(log.get('waterMl') or 0) / 1000.0):.2f}"
+            extras_kcal = sum(int(round(float(x.get("kcal") or 0))) for x in (log.get("extras") or []))
+            lines.append(f"| `{date_key}` | {w} | {sl} | {en} | {water_l} | {extras_kcal} |")
+        lines.append("")
+
+    week_history = state.get("weekHistory") or []
+    if week_history:
+        lines.extend(
+            [
+                "### Historique des semaines",
+                "",
+                "| Semaine | Moy. kcal | Cible | Prot. (g) | Adhérence | Poids moy. |",
+                "| :--- | :--- | :--- | :--- | :--- | :--- |",
+            ]
+        )
+        for wk in week_history[:12]:
+            wp = f"{wk['avgWeightKg']} kg" if wk.get("avgWeightKg") is not None else "—"
+            lines.append(
+                f"| `{wk.get('weekId', '')}` | {wk.get('avgKcal', 0)} | {wk.get('targetKcal', 0)} | "
+                f"{wk.get('avgP', 0)} | {wk.get('adherencePct', 0)} % | {wp} |"
+            )
+        lines.append("")
 
     lines.append(PLANNING_END)
     return "\n".join(lines).replace("\n\n\n", "\n\n")

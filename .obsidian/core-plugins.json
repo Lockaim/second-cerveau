@@ -27,7 +27,7 @@
   "publish": false,
   "sync": true,
   "properties": true,
-  "footnotes": false,
+  "footnotes": true,
   "bases": true,
   "webviewer": true
 }

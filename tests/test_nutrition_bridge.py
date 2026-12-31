@@ -244,3 +244,71 @@ def test_validate_nutrition_rejects_allergen_and_bad_macros(tmp_path: Path) -> N
     assert any("macros incohérentes" in e.lower() for e in errs)
     assert not any("bloc_hypertrophie_nutrition_s1.md" in e for e in errs)
     assert validate_brain.validate_vault(tmp_path, strict_inbox=True, quiet=True) == 1
+
+
+def test_v2_daily_logs_history_and_pantry(tmp_path: Path) -> None:
+    _setup_minimal_sport_vault(tmp_path)
+    local = sync_nutrition._empty_state("2026-12-30T12:00:00.000Z")
+    local["pantry"] = ["huile d'olive", "moutarde"]
+    local["shopGroupOrder"] = ["Féculents & légumes", "Protéines & poisson"]
+    local["dailyLogs"] = {
+        "2026-12-30": {
+            "date": "2026-12-30",
+            "weightKg": 73.2,
+            "sleepHours": 7.5,
+            "energy": 8,
+            "waterMl": 1750,
+            "extras": [{"id": "ex1", "label": "Shaker whey", "kcal": 120, "p": 24, "c": 2, "f": 1.5}],
+            "updatedAt": "2026-12-30T12:00:00.000Z",
+        }
+    }
+    local["weekHistory"] = [
+        {
+            "weekId": "2026-W53",
+            "archivedAt": "2026-12-30T12:00:00.000Z",
+            "avgKcal": 2510,
+            "targetKcal": 2672,
+            "avgP": 148,
+            "adherencePct": 85,
+            "avgWeightKg": 73.2,
+        }
+    ]
+
+    remote = sync_nutrition._empty_state("2026-12-30T10:00:00.000Z")
+    remote["dailyLogs"] = {
+        "2026-12-29": {
+            "date": "2026-12-29",
+            "weightKg": 73.5,
+            "sleepHours": 8,
+            "energy": 8.5,
+            "waterMl": 2250,
+            "extras": [],
+            "updatedAt": "2026-12-29T20:00:00.000Z",
+        }
+    }
+    remote["weekHistory"] = [
+        {
+            "weekId": "2026-W52",
+            "archivedAt": "2026-12-27T20:00:00.000Z",
+            "avgKcal": 2430,
+            "targetKcal": 2672,
+            "avgP": 140,
+            "adherencePct": 80,
+            "avgWeightKg": 73.6,
+        }
+    ]
+
+    merged = sync_nutrition.merge_states(local, remote)
+    assert set(merged["dailyLogs"].keys()) == {"2026-12-29", "2026-12-30"}
+    assert [w["weekId"] for w in merged["weekHistory"]] == ["2026-W53", "2026-W52"]
+    assert merged["pantry"] == ["huile d'olive", "moutarde"]
+    assert merged["shopGroupOrder"] == ["Féculents & légumes", "Protéines & poisson"]
+
+    sync_nutrition.write_state_to_vault(tmp_path, merged)
+    planning = (tmp_path / nutrition_utils.PLANNING_REL).read_text(encoding="utf-8")
+    assert "### Garde-manger (en stock)" in planning
+    assert "### Suivi quotidien" in planning
+    assert "| `2026-12-30` | 73.2 | 7.5 | 8 | 1.75 | 120 |" in planning
+    assert "### Historique des semaines" in planning
+    assert "| `2026-W53` | 2510 | 2672 | 148 | 85 % | 73.2 kg |" in planning
+    assert validate_brain.validate_vault(tmp_path, strict_inbox=True, quiet=True) == 0
