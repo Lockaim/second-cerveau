@@ -9,6 +9,7 @@
     "dashboard-grid",
     "status-badges",
     "custom-callouts",
-    "editor-polish"
+    "editor-polish",
+    "nav-ui"
   ]
 }
