@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "type": "group",
+      "title": "Pilotage",
+      "items": [
+        {
+          "type": "file",
+          "path": "DASHBOARD.md",
+          "title": "Tableau de bord"
+        },
+        {
+          "type": "file",
+          "path": "README.md",
+          "title": "Index principal"
+        },
+        {
+          "type": "folder",
+          "path": "00_INBOX",
+          "title": "Inbox"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Scolaire",
+      "items": [
+        {
+          "type": "file",
+          "path": "01_SCOLAIRE/HUB_REVISIONS.md",
+          "title": "Hub Révisions"
+        },
+        {
+          "type": "file",
+          "path": "01_SCOLAIRE/README.md",
+          "title": "Index Scolaire"
+        },
+        {
+          "type": "folder",
+          "path": "01_SCOLAIRE/01_Sciences_Fondamentales",
+          "title": "Sciences fondamentales"
+        },
+        {
+          "type": "folder",
+          "path": "01_SCOLAIRE/02_Informatique",
+          "title": "Informatique"
+        },
+        {
+          "type": "folder",
+          "path": "01_SCOLAIRE/03_Humanites_Langues",
+          "title": "Humanités & Langues"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Associatif",
+      "items": [
+        {
+          "type": "file",
+          "path": "02_ASSOCIATIF/README.md",
+          "title": "Index Associatif"
+        },
+        {
+          "type": "folder",
+          "path": "02_ASSOCIATIF/RaiseYourVoice",
+          "title": "RaiseYourVoice"
+        },
+        {
+          "type": "folder",
+          "path": "02_ASSOCIATIF/STAFF_COM",
+          "title": "STAFF_COM"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Vie privée & Nutrition",
+      "items": [
+        {
+          "type": "file",
+          "path": "03_VIE_PRIVEE/Sport_Nutrition/planning_hebdo.md",
+          "title": "Planning nutrition"
+        },
+        {
+          "type": "file",
+          "path": "03_VIE_PRIVEE/Sport_Nutrition/profil_nutrition.md",
+          "title": "Profil nutrition"
+        },
+        {
+          "type": "folder",
+          "path": "03_VIE_PRIVEE/Sport_Nutrition/recettes",
+          "title": "Recettes"
+        },
+        {
+          "type": "folder",
+          "path": "03_VIE_PRIVEE/Mobilite_Admin",
+          "title": "Mobilité & Admin"
+        },
+        {
+          "type": "folder",
+          "path": "03_VIE_PRIVEE/Projets_Perso",
+          "title": "Projets perso"
+        }
+      ]
+    }
+  ]
+}
