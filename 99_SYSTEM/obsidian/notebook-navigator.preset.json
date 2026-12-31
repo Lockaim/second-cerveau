@@ -1,0 +1,363 @@
+{
+  "vaultProfile": "default",
+  "vaultProfiles": [
+    {
+      "id": "default",
+      "name": "Tout",
+      "fileVisibility": "supported",
+      "propertyKeys": [
+        {
+          "key": "status",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "domain",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "type",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "category",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        }
+      ],
+      "hiddenFolders": [],
+      "descendantExcludedFolders": [],
+      "hiddenTags": [],
+      "hiddenFileNames": [],
+      "hiddenFileTags": [],
+      "hiddenFileProperties": [],
+      "navigationBanner": null,
+      "periodicNotesFolder": "",
+      "shortcuts": [
+        {
+          "type": "note",
+          "path": "DASHBOARD.md",
+          "alias": "Tableau de bord"
+        },
+        {
+          "type": "note",
+          "path": "01_SCOLAIRE/HUB_REVISIONS.md",
+          "alias": "Hub Révisions"
+        },
+        {
+          "type": "folder",
+          "path": "00_INBOX",
+          "alias": "Inbox"
+        },
+        {
+          "type": "note",
+          "path": "03_VIE_PRIVEE/Sport_Nutrition/planning_hebdo.md",
+          "alias": "Planning nutrition"
+        }
+      ],
+      "navRainbow": {
+        "mode": "none",
+        "intensity": 100,
+        "shortcuts": { "theme": "none" },
+        "recent": { "theme": "none" },
+        "folders": { "theme": "none", "scope": "root" },
+        "tags": { "theme": "none", "scope": "root" },
+        "properties": { "theme": "none", "scope": "root" }
+      }
+    },
+    {
+      "id": "scolaire",
+      "name": "Scolaire",
+      "fileVisibility": "supported",
+      "propertyKeys": [
+        {
+          "key": "status",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "domain",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "type",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "category",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        }
+      ],
+      "hiddenFolders": [
+        "02_ASSOCIATIF",
+        "03_VIE_PRIVEE",
+        "99_SYSTEM"
+      ],
+      "descendantExcludedFolders": [],
+      "hiddenTags": [],
+      "hiddenFileNames": [],
+      "hiddenFileTags": [],
+      "hiddenFileProperties": [],
+      "navigationBanner": null,
+      "periodicNotesFolder": "",
+      "shortcuts": [
+        {
+          "type": "note",
+          "path": "01_SCOLAIRE/HUB_REVISIONS.md",
+          "alias": "Hub Révisions"
+        },
+        {
+          "type": "folder",
+          "path": "01_SCOLAIRE/01_Sciences_Fondamentales",
+          "alias": "Sciences"
+        },
+        {
+          "type": "folder",
+          "path": "01_SCOLAIRE/02_Informatique",
+          "alias": "Informatique"
+        },
+        {
+          "type": "folder",
+          "path": "01_SCOLAIRE/03_Humanites_Langues",
+          "alias": "Humanités"
+        }
+      ],
+      "navRainbow": {
+        "mode": "none",
+        "intensity": 100,
+        "shortcuts": { "theme": "none" },
+        "recent": { "theme": "none" },
+        "folders": { "theme": "none", "scope": "root" },
+        "tags": { "theme": "none", "scope": "root" },
+        "properties": { "theme": "none", "scope": "root" }
+      }
+    },
+    {
+      "id": "associatif",
+      "name": "Associatif",
+      "fileVisibility": "supported",
+      "propertyKeys": [
+        {
+          "key": "status",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "domain",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "type",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "category",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        }
+      ],
+      "hiddenFolders": [
+        "01_SCOLAIRE",
+        "03_VIE_PRIVEE",
+        "99_SYSTEM"
+      ],
+      "descendantExcludedFolders": [],
+      "hiddenTags": [],
+      "hiddenFileNames": [],
+      "hiddenFileTags": [],
+      "hiddenFileProperties": [],
+      "navigationBanner": null,
+      "periodicNotesFolder": "",
+      "shortcuts": [
+        {
+          "type": "note",
+          "path": "02_ASSOCIATIF/README.md",
+          "alias": "Index Associatif"
+        },
+        {
+          "type": "folder",
+          "path": "02_ASSOCIATIF/RaiseYourVoice",
+          "alias": "RaiseYourVoice"
+        },
+        {
+          "type": "folder",
+          "path": "02_ASSOCIATIF/STAFF_COM",
+          "alias": "STAFF_COM"
+        }
+      ],
+      "navRainbow": {
+        "mode": "none",
+        "intensity": 100,
+        "shortcuts": { "theme": "none" },
+        "recent": { "theme": "none" },
+        "folders": { "theme": "none", "scope": "root" },
+        "tags": { "theme": "none", "scope": "root" },
+        "properties": { "theme": "none", "scope": "root" }
+      }
+    },
+    {
+      "id": "prive",
+      "name": "Vie privée & Nutrition",
+      "fileVisibility": "supported",
+      "propertyKeys": [
+        {
+          "key": "status",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "domain",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "type",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        },
+        {
+          "key": "category",
+          "showInNavigation": true,
+          "showInList": true,
+          "showInFileMenu": true
+        }
+      ],
+      "hiddenFolders": [
+        "01_SCOLAIRE",
+        "02_ASSOCIATIF",
+        "99_SYSTEM"
+      ],
+      "descendantExcludedFolders": [],
+      "hiddenTags": [],
+      "hiddenFileNames": [],
+      "hiddenFileTags": [],
+      "hiddenFileProperties": [],
+      "navigationBanner": null,
+      "periodicNotesFolder": "",
+      "shortcuts": [
+        {
+          "type": "note",
+          "path": "03_VIE_PRIVEE/Sport_Nutrition/planning_hebdo.md",
+          "alias": "Planning nutrition"
+        },
+        {
+          "type": "note",
+          "path": "03_VIE_PRIVEE/Sport_Nutrition/profil_nutrition.md",
+          "alias": "Profil nutrition"
+        },
+        {
+          "type": "folder",
+          "path": "03_VIE_PRIVEE/Sport_Nutrition/recettes",
+          "alias": "Recettes"
+        },
+        {
+          "type": "folder",
+          "path": "03_VIE_PRIVEE/Mobilite_Admin",
+          "alias": "Mobilité & Admin"
+        },
+        {
+          "type": "folder",
+          "path": "03_VIE_PRIVEE/Projets_Perso",
+          "alias": "Projets perso"
+        }
+      ],
+      "navRainbow": {
+        "mode": "none",
+        "intensity": 100,
+        "shortcuts": { "theme": "none" },
+        "recent": { "theme": "none" },
+        "folders": { "theme": "none", "scope": "root" },
+        "tags": { "theme": "none", "scope": "root" },
+        "properties": { "theme": "none", "scope": "root" }
+      }
+    }
+  ],
+  "dualPane": true,
+  "dualPaneOrientation": "horizontal",
+  "narrowSidebarLayout": "singlePane",
+  "autoRevealActiveFile": true,
+  "homepage": {
+    "source": "file",
+    "file": "DASHBOARD.md",
+    "createMissingPeriodicNote": false
+  },
+  "searchProvider": "omnisearch",
+  "enableFolderNotes": true,
+  "folderNoteNamePattern": "README",
+  "hideFolderNoteInList": true,
+  "enableFolderNoteLinks": true,
+  "useFrontmatterMetadata": true,
+  "frontmatterNameField": "title",
+  "includeDescendantNotes": true,
+  "showNoteCount": true,
+  "showShortcuts": true,
+  "showRecentNotes": true,
+  "recentNotesCount": 6,
+  "showFilePreview": true,
+  "previewRows": 2,
+  "showFileTags": true,
+  "showFileProperties": true,
+  "showFileTaskProgress": true,
+  "showProperties": true,
+  "showTags": true,
+  "folderColors": {
+    "00_INBOX": "#f59e0b",
+    "01_SCOLAIRE": "#60a5fa",
+    "02_ASSOCIATIF": "#a78bfa",
+    "03_VIE_PRIVEE": "#34d399",
+    "03_VIE_PRIVEE/Sport_Nutrition": "#34d399",
+    "03_VIE_PRIVEE/Sport_Nutrition/recettes": "#fbbf24",
+    "99_SYSTEM": "#94a3b8"
+  },
+  "folderIcons": {
+    "00_INBOX": "inbox",
+    "01_SCOLAIRE": "graduation-cap",
+    "02_ASSOCIATIF": "users",
+    "03_VIE_PRIVEE": "compass",
+    "03_VIE_PRIVEE/Sport_Nutrition": "utensils",
+    "03_VIE_PRIVEE/Sport_Nutrition/recettes": "chef-hat",
+    "99_SYSTEM": "settings"
+  },
+  "fileIcons": {
+    "DASHBOARD.md": "layout-dashboard",
+    "01_SCOLAIRE/HUB_REVISIONS.md": "book-open-check"
+  },
+  "fileColors": {
+    "DASHBOARD.md": "#34d399",
+    "01_SCOLAIRE/HUB_REVISIONS.md": "#60a5fa"
+  },
+  "pinnedNotes": {
+    "DASHBOARD.md": {
+      "folder": true,
+      "tag": false,
+      "property": false
+    },
+    "01_SCOLAIRE/HUB_REVISIONS.md": {
+      "folder": true,
+      "tag": false,
+      "property": false
+    }
+  }
+}
