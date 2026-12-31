@@ -1,8 +1,14 @@
 {
+  "theme": "obsidian",
+  "cssTheme": "Minimal",
+  "accentColor": "#34d399",
   "showRibbon": true,
+  "baseFontSize": 16,
   "enabledCssSnippets": [
-    "status-badges",
+    "folder-poles",
     "dashboard-grid",
-    "custom-callouts"
+    "status-badges",
+    "custom-callouts",
+    "editor-polish"
   ]
 }

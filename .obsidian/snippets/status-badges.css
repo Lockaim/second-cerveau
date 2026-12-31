@@ -1,13 +1,20 @@
-/* Badges colorés pour la propriété `status` (Properties + Dataview) */
+/* Badges colorés pour `status`, `domain`, `maturity` et `type` (Properties + Dataview) */
 
 .status-badge,
-.metadata-property[data-property-key="status"] .metadata-property-value input.metadata-input-text {
+.domain-badge,
+.maturity-badge,
+.metadata-property[data-property-key="status"] .metadata-property-value input.metadata-input-text,
+.metadata-property[data-property-key="domain"] .metadata-property-value input.metadata-input-text,
+.metadata-property[data-property-key="maturity"] .metadata-property-value input.metadata-input-text,
+.metadata-property[data-property-key="type"] .metadata-property-value input.metadata-input-text {
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
+  font-size: 0.76rem;
+  letter-spacing: 0.025em;
 }
 
-.status-badge {
+.status-badge,
+.domain-badge,
+.maturity-badge {
   display: inline-flex;
   align-items: center;
   padding: 2px 9px;
@@ -17,94 +24,215 @@
   border: 1px solid transparent;
 }
 
-/* --- Couleurs par statut --- */
-
-/* inbox : orange */
-.status-badge.status-inbox,
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="inbox"]) {
-  background-color: rgba(234, 88, 12, 0.14);
-  color: #ea580c;
-  border-color: rgba(234, 88, 12, 0.35);
-}
-
-/* en-cours : bleu */
-.status-badge.status-en-cours,
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="en-cours"]) {
-  background-color: rgba(37, 99, 235, 0.14);
-  color: #3b82f6;
-  border-color: rgba(37, 99, 235, 0.35);
-}
-
-/* revise : vert */
-.status-badge.status-revise,
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="revise"]) {
-  background-color: rgba(22, 163, 74, 0.14);
-  color: #22c55e;
-  border-color: rgba(22, 163, 74, 0.35);
-}
-
-/* archive : gris */
-.status-badge.status-archive,
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="archive"]) {
-  background-color: rgba(100, 116, 139, 0.16);
-  color: #94a3b8;
-  border-color: rgba(100, 116, 139, 0.35);
-}
-
-/* Mise en forme dans la barre Properties d'Obsidian */
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="inbox"]),
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="en-cours"]),
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="revise"]),
-.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="archive"]) {
+/* Forme pill uniforme dans le panneau Properties */
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value]),
+.metadata-property[data-property-key="domain"] .metadata-property-value:has(input[value]),
+.metadata-property[data-property-key="maturity"] .metadata-property-value:has(input[value]),
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value]) {
   border-radius: 999px;
   border-width: 1px;
   border-style: solid;
+  border-color: var(--background-modifier-border);
   padding: 1px 10px;
   width: fit-content;
   flex: 0 0 auto;
+  background-color: rgba(148, 163, 184, 0.12);
+}
+
+/* ==================== STATUS ==================== */
+
+/* inbox : amber */
+.status-badge.status-inbox,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="inbox"]),
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="inbox"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="inbox"] {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.38);
 }
 
 .metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="inbox"]) input {
-  color: #ea580c;
+  color: #fbbf24;
+}
+
+/* en-cours : blue */
+.status-badge.status-en-cours,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="en-cours"]),
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="en-cours"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="en-cours"] {
+  background-color: rgba(96, 165, 250, 0.16);
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.38);
 }
 
 .metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="en-cours"]) input {
-  color: #3b82f6;
+  color: #60a5fa;
+}
+
+/* revise : emerald */
+.status-badge.status-revise,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="revise"]),
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="revise"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="revise"] {
+  background-color: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.38);
 }
 
 .metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="revise"]) input {
-  color: #22c55e;
+  color: #34d399;
+}
+
+/* archive : slate */
+.status-badge.status-archive,
+.metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="archive"]),
+.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="archive"]),
+.metadata-property[data-property-key="status"] .multi-select-pill[data-value="archive"] {
+  background-color: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.32);
 }
 
 .metadata-property[data-property-key="status"] .metadata-property-value:has(input[value="archive"]) input {
   color: #94a3b8;
 }
 
-/* Support multi-select pills si `status` est typé en liste */
-.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="inbox"]),
-.metadata-property[data-property-key="status"] .multi-select-pill[data-value="inbox"] {
-  background-color: rgba(234, 88, 12, 0.14);
-  color: #ea580c;
-  border: 1px solid rgba(234, 88, 12, 0.35);
+/* ==================== DOMAIN ==================== */
+
+.domain-badge.domain-scolaire,
+.metadata-property[data-property-key="domain"] .metadata-property-value:has(input[value="scolaire"]),
+.metadata-property[data-property-key="domain"] .multi-select-pill:has([data-value="scolaire"]),
+.metadata-property[data-property-key="domain"] .multi-select-pill[data-value="scolaire"] {
+  background-color: rgba(96, 165, 250, 0.14);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.34);
 }
 
-.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="en-cours"]),
-.metadata-property[data-property-key="status"] .multi-select-pill[data-value="en-cours"] {
-  background-color: rgba(37, 99, 235, 0.14);
-  color: #3b82f6;
-  border: 1px solid rgba(37, 99, 235, 0.35);
+.metadata-property[data-property-key="domain"] .metadata-property-value:has(input[value="scolaire"]) input {
+  color: #93c5fd;
 }
 
-.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="revise"]),
-.metadata-property[data-property-key="status"] .multi-select-pill[data-value="revise"] {
-  background-color: rgba(22, 163, 74, 0.14);
-  color: #22c55e;
-  border: 1px solid rgba(22, 163, 74, 0.35);
+.domain-badge.domain-associatif,
+.metadata-property[data-property-key="domain"] .metadata-property-value:has(input[value="associatif"]),
+.metadata-property[data-property-key="domain"] .multi-select-pill:has([data-value="associatif"]),
+.metadata-property[data-property-key="domain"] .multi-select-pill[data-value="associatif"] {
+  background-color: rgba(167, 139, 250, 0.15);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.36);
 }
 
-.metadata-property[data-property-key="status"] .multi-select-pill:has([data-value="archive"]),
-.metadata-property[data-property-key="status"] .multi-select-pill[data-value="archive"] {
-  background-color: rgba(100, 116, 139, 0.16);
-  color: #94a3b8;
-  border: 1px solid rgba(100, 116, 139, 0.35);
+.metadata-property[data-property-key="domain"] .metadata-property-value:has(input[value="associatif"]) input {
+  color: #c4b5fd;
 }
+
+.domain-badge.domain-prive,
+.metadata-property[data-property-key="domain"] .metadata-property-value:has(input[value="prive"]),
+.metadata-property[data-property-key="domain"] .multi-select-pill:has([data-value="prive"]),
+.metadata-property[data-property-key="domain"] .multi-select-pill[data-value="prive"] {
+  background-color: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.34);
+}
+
+.metadata-property[data-property-key="domain"] .metadata-property-value:has(input[value="prive"]) input {
+  color: #6ee7b7;
+}
+
+/* ==================== MATURITY ==================== */
+
+.maturity-badge.maturity-draft,
+.metadata-property[data-property-key="maturity"] .metadata-property-value:has(input[value="draft"]),
+.metadata-property[data-property-key="maturity"] .multi-select-pill:has([data-value="draft"]),
+.metadata-property[data-property-key="maturity"] .multi-select-pill[data-value="draft"] {
+  background-color: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+.metadata-property[data-property-key="maturity"] .metadata-property-value:has(input[value="draft"]) input {
+  color: #cbd5e1;
+}
+
+.maturity-badge.maturity-growing,
+.metadata-property[data-property-key="maturity"] .metadata-property-value:has(input[value="growing"]),
+.metadata-property[data-property-key="maturity"] .multi-select-pill:has([data-value="growing"]),
+.metadata-property[data-property-key="maturity"] .multi-select-pill[data-value="growing"] {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.metadata-property[data-property-key="maturity"] .metadata-property-value:has(input[value="growing"]) input {
+  color: #fcd34d;
+}
+
+.maturity-badge.maturity-evergreen,
+.metadata-property[data-property-key="maturity"] .metadata-property-value:has(input[value="evergreen"]),
+.metadata-property[data-property-key="maturity"] .multi-select-pill:has([data-value="evergreen"]),
+.metadata-property[data-property-key="maturity"] .multi-select-pill[data-value="evergreen"] {
+  background-color: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+.metadata-property[data-property-key="maturity"] .metadata-property-value:has(input[value="evergreen"]) input {
+  color: #34d399;
+}
+
+/* ==================== TYPE ==================== */
+
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="cours"]),
+.metadata-property[data-property-key="type"] .multi-select-pill[data-value="cours"] {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.32);
+}
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="cours"]) input { color: #7dd3fc; }
+
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="tp"]),
+.metadata-property[data-property-key="type"] .multi-select-pill[data-value="tp"] {
+  background-color: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.32);
+}
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="tp"]) input { color: #5eead4; }
+
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="fiche-latex"]),
+.metadata-property[data-property-key="type"] .multi-select-pill[data-value="fiche-latex"] {
+  background-color: rgba(129, 140, 248, 0.16);
+  color: #a5b4fc;
+  border-color: rgba(129, 140, 248, 0.34);
+}
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="fiche-latex"]) input { color: #a5b4fc; }
+
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="projet"]),
+.metadata-property[data-property-key="type"] .multi-select-pill[data-value="projet"] {
+  background-color: rgba(192, 132, 252, 0.15);
+  color: #d8b4fe;
+  border-color: rgba(192, 132, 252, 0.34);
+}
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="projet"]) input { color: #d8b4fe; }
+
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="recette"]),
+.metadata-property[data-property-key="type"] .multi-select-pill[data-value="recette"] {
+  background-color: rgba(251, 191, 36, 0.15);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.34);
+}
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="recette"]) input { color: #fcd34d; }
+
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="evenement"]),
+.metadata-property[data-property-key="type"] .multi-select-pill[data-value="evenement"] {
+  background-color: rgba(244, 114, 182, 0.14);
+  color: #f9a8d4;
+  border-color: rgba(244, 114, 182, 0.32);
+}
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="evenement"]) input { color: #f9a8d4; }
+
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="suivi"]),
+.metadata-property[data-property-key="type"] .multi-select-pill[data-value="suivi"] {
+  background-color: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+.metadata-property[data-property-key="type"] .metadata-property-value:has(input[value="suivi"]) input { color: #cbd5e1; }
